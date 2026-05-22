@@ -1,0 +1,20 @@
+# Files in this list are NOT deployed to Vercel.
+# They stay in the repo locally for development, but won't be reachable at any public URL.
+
+# Internal docs (would be readable at /CLAUDE.md etc. if deployed)
+*.md
+CLAUDE.md
+README.md
+
+# Internal dev scripts (would be readable at /scripts/audit.js if deployed)
+scripts/
+
+# Repo metadata
+.gitignore
+.vercelignore
+
+# Local junk
+.DS_Store
+node_modules/
+.env
+.env.*

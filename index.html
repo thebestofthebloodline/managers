@@ -1,0 +1,1635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Managers</title>
+<meta name="description" content="48 managers. 48 nations. 48 coins. One hub on Solana." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0b0b0d;
+  --bg-soft:#101013;
+  --surface:#15151a;
+  --surface-2:#1c1c22;
+  --paper:#f1ead9;
+  --paper-warm:#ebe2cd;
+  --paper-edge:#d8cdb1;
+  --ink:#16151a;
+  --ink-soft:#3a3733;
+  --gold:#c9a35f;
+  --gold-bright:#e0b870;
+  --gold-dim:#7d6432;
+  --pitch:#4d6b3e;
+  --pitch-bright:#6a8c54;
+  --text:#ece6d8;
+  --text-dim:#8a8377;
+  --text-dimmer:#5a544b;
+  --line:#26252b;
+  --line-warm:#332e23;
+  --danger:#a85a3c;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r-sm:6px;
+  --r-md:10px;
+  --r-lg:16px;
+  --r-xl:24px;
+  --shadow-card:0 1px 0 rgba(255,255,255,.04) inset, 0 24px 60px -20px rgba(0,0,0,.55), 0 8px 20px -8px rgba(0,0,0,.4);
+  --shadow-card-hover:0 1px 0 rgba(255,255,255,.06) inset, 0 36px 80px -20px rgba(0,0,0,.65), 0 14px 28px -10px rgba(0,0,0,.5);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+html,body{background:var(--bg);color:var(--text);font-family:var(--sans);font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{overflow-x:hidden;min-height:100vh;position:relative}
+html{scroll-behavior:smooth}
+::selection{background:transparent}
+
+/* ===== Background atmosphere ===== */
+.atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.atmosphere::before{
+  content:"";position:absolute;inset:-20%;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,163,95,.09), transparent 60%),
+    radial-gradient(ellipse 90% 60% at 20% 100%, rgba(77,107,62,.07), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(201,163,95,.05), transparent 70%);
+}
+.pitch-bg{position:absolute;top:0;left:50%;transform:translateX(-50%);width:140vw;max-width:1800px;height:auto;opacity:.32;mix-blend-mode:screen}
+@media (min-width:768px){.pitch-bg{width:110vw;opacity:.28}}
+.pitch-perspective{position:absolute;bottom:-5%;left:50%;transform:translateX(-50%);width:180vw;max-width:2200px;height:auto;opacity:.14;mix-blend-mode:screen}
+.grain{
+  position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.6'/></svg>");
+}
+.arrow-drift{position:absolute;top:30%;left:-10%;width:50vw;max-width:600px;opacity:.07;animation:drift 60s linear infinite}
+.arrow-drift.two{top:70%;left:20%;animation-duration:90s;animation-delay:-30s;transform:scaleX(-1)}
+.arrow-drift.three{top:48%;left:-5%;animation-duration:75s;animation-delay:-45s;opacity:.05}
+@keyframes drift{
+  0%{transform:translateX(-20%) rotate(-2deg)}
+  100%{transform:translateX(120%) rotate(2deg)}
+}
+
+/* ===== Layout ===== */
+.wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:24px 20px 80px}
+@media (min-width:768px){.wrap{padding:44px 40px 120px}}
+
+/* ===== Top bar ===== */
+.topbar{display:flex;align-items:center;justify-content:flex-end;margin-bottom:60px;flex-wrap:wrap;gap:14px}
+@media (min-width:768px){.topbar{margin-bottom:80px}}
+.brand-mark{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-dim)}
+.brand-mark .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.top-links{display:flex;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
+.top-links a{color:var(--text-dim);text-decoration:none;padding:8px 13px;border:1px solid var(--line);border-radius:999px;transition:all .25s ease}
+.top-links a:hover{color:var(--text);border-color:var(--gold-dim)}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:30px 0 50px;text-align:center}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.eyebrow .sep{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.6}
+.title{
+  font-family:var(--serif);
+  font-weight:600;
+  font-variation-settings:"opsz" 144,"SOFT" 30;
+  font-size:clamp(58px,15vw,180px);
+  line-height:.86;
+  letter-spacing:-.04em;
+  color:var(--text);
+  margin-bottom:32px;
+}
+.title em{font-style:italic;color:var(--gold);font-weight:400}
+.tagline{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(16px,2.4vw,22px);
+  color:var(--text-dim);
+  max-width:620px;
+  margin:0 auto 14px;
+  line-height:1.5;
+  letter-spacing:-.01em;
+}
+.lede{
+  font-family:var(--sans);
+  font-size:14px;
+  color:var(--text-dim);
+  max-width:560px;
+  margin:0 auto 48px;
+  line-height:1.7;
+}
+
+/* ===== Countdown ===== */
+.countdown-wrap{margin:56px auto 0;max-width:680px;padding:0 8px}
+.countdown-label{font-family:var(--mono);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--text-dimmer);text-align:center;margin-bottom:14px}
+.countdown-match{font-family:var(--serif);font-size:18px;font-style:italic;color:var(--text);text-align:center;margin-bottom:24px;letter-spacing:-.01em}
+.countdown-match strong{font-style:normal;font-weight:500}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (min-width:560px){.countdown{gap:16px}}
+.cd-cell{
+  background:linear-gradient(180deg, rgba(255,255,255,.025), rgba(0,0,0,.15));
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  padding:18px 8px 12px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.cd-cell::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,163,95,.25),transparent)}
+.cd-num{font-family:var(--serif);font-weight:500;font-size:clamp(34px,8vw,52px);color:var(--text);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cd-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--text-dimmer);margin-top:10px}
+
+/* ===== Cream panel base ===== */
+.panel{
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(0,0,0,.025) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(0,0,0,.02) 0%, transparent 50%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23p)' opacity='.04'/></svg>");
+  color:var(--ink);
+  border-radius:var(--r-lg);
+  position:relative;
+  box-shadow:var(--shadow-card);
+  border:1px solid var(--paper-edge);
+}
+.panel::before{content:"";position:absolute;top:14px;left:14px;right:14px;bottom:14px;border:1px solid rgba(0,0,0,.06);border-radius:calc(var(--r-lg) - 4px);pointer-events:none}
+
+/* ===== Hub Token (expanded) ===== */
+.hub{margin:90px auto 100px;padding:48px 26px 40px}
+@media (min-width:768px){.hub{padding:64px 56px 56px;margin:110px auto 120px}}
+
+.hub-stamp{
+  position:absolute;top:-14px;right:24px;
+  background:var(--ink);color:var(--gold);
+  font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  padding:8px 14px;border-radius:999px;
+  border:1px solid var(--gold-dim);
+  z-index:3;
+}
+
+.hub-top{display:flex;flex-direction:column;gap:30px;margin-bottom:32px;position:relative;z-index:1;align-items:center;text-align:center}
+@media (min-width:780px){
+  .hub-top{flex-direction:row;gap:40px;align-items:flex-start;text-align:left}
+}
+
+.hub-image-wrap{
+  flex-shrink:0;width:100%;max-width:320px;aspect-ratio:1;
+  border-radius:var(--r-lg);overflow:hidden;
+  position:relative;background:var(--ink);
+  box-shadow:0 18px 50px -18px rgba(0,0,0,.6), 0 0 0 1px rgba(201,163,95,.18), 0 0 0 6px rgba(201,163,95,.08);
+}
+@media (min-width:780px){.hub-image-wrap{width:300px;max-width:300px}}
+@media (min-width:1100px){.hub-image-wrap{width:340px;max-width:340px}}
+
+.hub-image{width:100%;height:100%;object-fit:cover;display:block}
+
+.hub-image-placeholder{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(201,163,95,.12), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(77,107,62,.1), transparent 60%),
+    linear-gradient(135deg, #1a1612, #0b0a0d);
+  overflow:hidden;
+}
+.hub-image-placeholder .card-art{position:absolute;inset:0;opacity:.4;mix-blend-mode:normal}
+.hub-image-mark{
+  position:relative;z-index:2;
+  font-family:var(--serif);font-weight:700;font-size:clamp(120px,30vw,180px);
+  letter-spacing:-.05em;line-height:.9;
+  background:linear-gradient(180deg, var(--gold-bright), var(--gold-dim));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 60px rgba(201,163,95,.3);
+}
+.hub-image-foot{
+  position:relative;z-index:2;
+  font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--gold);margin-top:14px;opacity:.85;
+}
+
+.hub-head{flex:1;min-width:0;width:100%}
+.hub-label{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--pitch);margin-bottom:18px;font-weight:600}
+.hub-ticker{
+  font-family:var(--serif);font-weight:700;font-variation-settings:"opsz" 144;
+  font-size:clamp(54px,12vw,110px);line-height:.9;letter-spacing:-.04em;
+  color:var(--ink);margin-bottom:8px;
+}
+@media (min-width:780px){.hub-ticker{font-size:clamp(48px,7.5vw,86px)}}
+.hub-name{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(18px,3vw,24px);color:var(--ink-soft);margin-bottom:24px;letter-spacing:-.01em}
+.hub-body{font-size:15px;line-height:1.7;color:var(--ink-soft);max-width:560px}
+.hub-body strong{color:var(--ink);font-weight:600}
+.hub-body em{font-style:italic;color:var(--ink-soft);font-size:13px;display:block;margin-top:14px;opacity:.7}
+
+.hub-contract{position:relative;z-index:1;background:rgba(255,255,255,.4);border:1px solid rgba(0,0,0,.07);border-radius:var(--r-md);padding:20px 22px;margin-bottom:24px}
+.hub-ca-label{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.hub-ca{font-family:var(--mono);font-size:14px;color:var(--ink);word-break:break-all;cursor:pointer;display:inline-block;line-height:1.55;transition:opacity .2s;letter-spacing:0}
+.hub-ca:hover{opacity:.7}
+.hub-ca.empty{color:var(--ink-soft);font-style:italic;cursor:default}
+.hub-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+.hub-stats{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:0;padding:6px 4px;border-top:1px dashed rgba(0,0,0,.12);border-bottom:1px dashed rgba(0,0,0,.12);margin-bottom:24px}
+@media (min-width:560px){.hub-stats{grid-template-columns:repeat(3,1fr)}}
+.hub-stat{padding:18px 8px 16px}
+.hub-stat + .hub-stat{border-top:1px dashed rgba(0,0,0,.08)}
+@media (min-width:560px){
+  .hub-stat + .hub-stat{border-top:none;border-left:1px dashed rgba(0,0,0,.08)}
+}
+.hub-stat-lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.hub-stat-val{font-family:var(--mono);font-size:24px;font-weight:500;color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.hub-stat-val.dim{color:var(--ink-soft);font-weight:400}
+
+.hub-burn{position:relative;z-index:1;background:linear-gradient(135deg, rgba(168,90,60,.08), rgba(125,100,50,.05));border:1px solid rgba(168,90,60,.18);border-radius:var(--r-md);padding:18px 22px}
+.hub-burn-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.hub-burn-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--danger)}
+.hub-burn-val{font-family:var(--serif);font-weight:600;font-size:clamp(22px,4vw,32px);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hub-burn-foot{font-family:var(--mono);font-size:10px;color:var(--ink-soft);margin-top:6px;letter-spacing:0;word-break:break-all;opacity:.7}
+
+.hub-venues{position:relative;z-index:1;margin-top:24px;padding-top:20px;border-top:1px dashed rgba(0,0,0,.12);text-align:center}
+.hub-venues-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px}
+.venue-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.venue-pill{
+  background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;
+  padding:10px 16px;border-radius:999px;text-decoration:none;
+  border:1px solid var(--ink-soft);transition:all .22s ease;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.venue-pill:hover{background:var(--ink-soft);transform:translateY(-1px)}
+.venue-pill.primary{background:var(--pitch);color:#f6f3e8;border-color:var(--pitch)}
+.venue-pill.primary:hover{background:var(--pitch-bright)}
+
+/* ===== View switcher (Managers / Schedule) ===== */
+.view-switch{
+  display:flex;gap:6px;margin:0 auto 36px;padding:6px;
+  background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:999px;
+  width:fit-content;position:relative;
+}
+.view-btn{
+  background:transparent;border:none;color:var(--text-dim);cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;
+  padding:11px 22px;border-radius:999px;transition:all .3s cubic-bezier(.2,.7,.2,1);
+  display:inline-flex;align-items:center;gap:9px;
+}
+.view-btn:hover{color:var(--text)}
+.view-btn.active{background:var(--gold);color:var(--ink);font-weight:600}
+.view-btn .vb-count{
+  font-family:var(--mono);font-size:9px;opacity:.7;
+  background:rgba(0,0,0,.18);padding:2px 7px;border-radius:999px;letter-spacing:.1em;
+}
+.view-btn.active .vb-count{background:rgba(0,0,0,.18);color:var(--ink)}
+
+.view-pane{display:none;animation:paneIn .45s cubic-bezier(.2,.7,.2,1)}
+.view-pane.active{display:block}
+@keyframes paneIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== Section header ===== */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-bottom:32px}
+.section-title{font-family:var(--serif);font-weight:500;font-size:clamp(32px,6vw,56px);line-height:.95;letter-spacing:-.03em;color:var(--text)}
+.section-title em{font-style:italic;color:var(--gold);font-weight:400}
+.section-sub{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--text-dim);margin-top:10px}
+.section-link{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);text-decoration:none;padding:9px 14px;border:1px solid var(--gold-dim);border-radius:999px;transition:all .22s}
+.section-link:hover{background:var(--gold);color:var(--ink)}
+
+/* ===== Match Schedule ===== */
+.schedule{margin:80px auto 90px}
+.day-tabs{display:flex;gap:7px;overflow-x:auto;padding:0 2px 18px;margin-bottom:30px;border-bottom:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line-warm) transparent;-webkit-overflow-scrolling:touch}
+.day-tabs::-webkit-scrollbar{height:4px}
+.day-tabs::-webkit-scrollbar-thumb{background:var(--line-warm);border-radius:4px}
+.day-tab{
+  flex-shrink:0;background:transparent;border:1px solid var(--line);color:var(--text-dim);
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  padding:9px 13px;border-radius:999px;cursor:pointer;transition:all .22s ease;
+  white-space:nowrap;
+}
+.day-tab:hover{color:var(--text);border-color:var(--gold-dim)}
+.day-tab.active{background:var(--text);color:var(--ink);border-color:var(--text)}
+.day-tab .tab-day{font-weight:500}
+.day-tab .tab-date{opacity:.55;margin-left:5px;font-size:9px}
+.day-tab.active .tab-date{opacity:.6}
+.day-tab.today{border-color:var(--gold);color:var(--gold-bright)}
+.day-tab.today.active{background:var(--gold);color:var(--ink)}
+
+.day-block{margin-bottom:34px}
+.day-header{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:0 2px}
+.day-header h3{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.02em;color:var(--text)}
+.day-header .day-rule{flex:1;height:1px;background:linear-gradient(90deg, var(--line), transparent)}
+.day-header .day-badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-dimmer);padding:4px 9px;border:1px solid var(--line);border-radius:999px}
+.day-header .day-badge.today-badge{color:var(--gold-bright);border-color:var(--gold-dim);background:rgba(201,163,95,.08)}
+
+.matches{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:780px){.matches{grid-template-columns:repeat(2,1fr);gap:16px}}
+
+.match{padding:18px 18px 16px;overflow:hidden}
+.match-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap;position:relative;z-index:2}
+.match-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+.match-meta .group-tag{color:var(--pitch);font-weight:600}
+.match-time{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+.match-teams{display:grid;grid-template-columns:1fr;gap:10px;position:relative;z-index:2;margin-bottom:14px}
+.team-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.team-info{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.team-flag{font-size:24px;line-height:1;flex-shrink:0}
+.team-text{min-width:0;flex:1}
+.team-country{font-family:var(--serif);font-weight:500;font-size:17px;color:var(--ink);letter-spacing:-.01em;line-height:1.15;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team-coach{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dim);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.match-vs{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--ink-soft);text-align:center;letter-spacing:.04em;padding:2px 0}
+
+.mini-trade{
+  flex-shrink:0;background:var(--pitch);color:#f6f3e8;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+  padding:7px 11px;border-radius:999px;text-decoration:none;
+  transition:all .2s;display:inline-flex;align-items:center;
+}
+.mini-trade:hover{background:var(--pitch-bright);transform:translateY(-1px)}
+.mini-trade.disabled{background:rgba(0,0,0,.06);color:var(--ink-soft);pointer-events:none;font-weight:500}
+
+.match-foot{font-family:var(--mono);font-size:10px;color:var(--ink-soft);letter-spacing:.04em;display:flex;align-items:center;gap:7px;position:relative;z-index:2}
+.match-foot .venue-dot{width:3px;height:3px;background:var(--gold-dim);border-radius:50%}
+
+.match.today{box-shadow:var(--shadow-card), 0 0 0 1.5px var(--gold) inset}
+.match.today .match-meta .group-tag{color:var(--danger)}
+
+.knockout-section{margin-top:50px;padding-top:34px;border-top:1px solid var(--line)}
+.knockout-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:560px){.knockout-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.knockout-grid{grid-template-columns:repeat(3,1fr)}}
+.ko-card{
+  background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:16px 16px 14px;
+}
+.ko-card-stage{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600}
+.ko-card-date{font-family:var(--serif);font-size:16px;color:var(--text);letter-spacing:-.01em;margin-bottom:4px;font-weight:500}
+.ko-card-venue{font-family:var(--mono);font-size:10px;color:var(--text-dimmer);letter-spacing:.04em}
+
+/* ===== Card art patterns (10 variants) ===== */
+.card-art{position:absolute;inset:0;z-index:0;opacity:.16;pointer-events:none;background-position:center;background-repeat:no-repeat;background-size:cover;mix-blend-mode:multiply}
+.card-art.rays{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' stroke-width='1' fill='none' opacity='.7'><g transform='translate(200 200)'><line x1='0' y1='0' x2='0' y2='-220'/><line x1='0' y1='0' x2='65' y2='-210'/><line x1='0' y1='0' x2='126' y2='-180'/><line x1='0' y1='0' x2='178' y2='-130'/><line x1='0' y1='0' x2='210' y2='-65'/><line x1='0' y1='0' x2='220' y2='0'/><line x1='0' y1='0' x2='210' y2='65'/><line x1='0' y1='0' x2='178' y2='130'/><line x1='0' y1='0' x2='126' y2='180'/><line x1='0' y1='0' x2='65' y2='210'/><line x1='0' y1='0' x2='0' y2='220'/><line x1='0' y1='0' x2='-65' y2='210'/><line x1='0' y1='0' x2='-126' y2='180'/><line x1='0' y1='0' x2='-178' y2='130'/><line x1='0' y1='0' x2='-210' y2='65'/><line x1='0' y1='0' x2='-220' y2='0'/><line x1='0' y1='0' x2='-210' y2='-65'/><line x1='0' y1='0' x2='-178' y2='-130'/><line x1='0' y1='0' x2='-126' y2='-180'/><line x1='0' y1='0' x2='-65' y2='-210'/></g><circle cx='200' cy='200' r='40' stroke-width='.8'/></g></svg>")}
+.card-art.topo{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g fill='none' stroke='%23c9a35f' stroke-width='.9' opacity='.55'><ellipse cx='260' cy='260' rx='40' ry='30'/><ellipse cx='260' cy='260' rx='80' ry='62'/><ellipse cx='260' cy='260' rx='130' ry='95'/><ellipse cx='260' cy='260' rx='185' ry='135'/><ellipse cx='260' cy='260' rx='245' ry='180'/><ellipse cx='260' cy='260' rx='310' ry='230'/></g></svg>")}
+.card-art.halftone{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g fill='%23c9a35f' opacity='.6'><circle cx='30' cy='30' r='1.2'/><circle cx='70' cy='30' r='1.5'/><circle cx='110' cy='30' r='1.8'/><circle cx='150' cy='30' r='2.1'/><circle cx='190' cy='30' r='2.5'/><circle cx='230' cy='30' r='2.9'/><circle cx='270' cy='30' r='3.3'/><circle cx='310' cy='30' r='3.7'/><circle cx='350' cy='30' r='4.1'/><circle cx='30' cy='90' r='1.5'/><circle cx='70' cy='90' r='1.8'/><circle cx='110' cy='90' r='2.1'/><circle cx='150' cy='90' r='2.5'/><circle cx='190' cy='90' r='2.9'/><circle cx='230' cy='90' r='3.3'/><circle cx='270' cy='90' r='3.7'/><circle cx='310' cy='90' r='4.1'/><circle cx='350' cy='90' r='4.5'/><circle cx='30' cy='150' r='1.8'/><circle cx='70' cy='150' r='2.1'/><circle cx='110' cy='150' r='2.5'/><circle cx='150' cy='150' r='2.9'/><circle cx='190' cy='150' r='3.3'/><circle cx='230' cy='150' r='3.7'/><circle cx='270' cy='150' r='4.1'/><circle cx='310' cy='150' r='4.5'/><circle cx='350' cy='150' r='4.9'/><circle cx='30' cy='210' r='2.1'/><circle cx='70' cy='210' r='2.5'/><circle cx='110' cy='210' r='2.9'/><circle cx='150' cy='210' r='3.3'/><circle cx='190' cy='210' r='3.7'/><circle cx='230' cy='210' r='4.1'/><circle cx='270' cy='210' r='4.5'/><circle cx='310' cy='210' r='4.9'/><circle cx='350' cy='210' r='5.3'/><circle cx='30' cy='270' r='2.5'/><circle cx='70' cy='270' r='2.9'/><circle cx='110' cy='270' r='3.3'/><circle cx='150' cy='270' r='3.7'/><circle cx='190' cy='270' r='4.1'/><circle cx='230' cy='270' r='4.5'/><circle cx='270' cy='270' r='4.9'/><circle cx='310' cy='270' r='5.3'/><circle cx='350' cy='270' r='5.7'/><circle cx='30' cy='330' r='2.9'/><circle cx='70' cy='330' r='3.3'/><circle cx='110' cy='330' r='3.7'/><circle cx='150' cy='330' r='4.1'/><circle cx='190' cy='330' r='4.5'/><circle cx='230' cy='330' r='4.9'/><circle cx='270' cy='330' r='5.3'/><circle cx='310' cy='330' r='5.7'/><circle cx='350' cy='330' r='6.1'/></g></svg>")}
+.card-art.formation{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' stroke-width='.8' fill='none' opacity='.6'><rect x='40' y='40' width='320' height='320' rx='2'/><line x1='40' y1='200' x2='360' y2='200'/><circle cx='200' cy='200' r='40'/></g><g fill='%23c9a35f' opacity='.7'><circle cx='200' cy='90' r='6'/><circle cx='100' cy='150' r='6'/><circle cx='160' cy='150' r='6'/><circle cx='240' cy='150' r='6'/><circle cx='300' cy='150' r='6'/><circle cx='130' cy='240' r='6'/><circle cx='200' cy='250' r='6'/><circle cx='270' cy='240' r='6'/><circle cx='150' cy='320' r='6'/><circle cx='200' cy='335' r='6'/><circle cx='250' cy='320' r='6'/></g></svg>")}
+.card-art.compass{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' fill='none' opacity='.6'><circle cx='200' cy='200' r='160' stroke-width='1'/><circle cx='200' cy='200' r='120' stroke-width='.7'/><circle cx='200' cy='200' r='80' stroke-width='.7'/></g><g stroke='%23c9a35f' opacity='.7' stroke-width='1'><line x1='200' y1='40' x2='200' y2='360'/><line x1='40' y1='200' x2='360' y2='200'/><line x1='86' y1='86' x2='314' y2='314'/><line x1='314' y1='86' x2='86' y2='314'/></g><g fill='%23c9a35f' opacity='.8'><polygon points='200,40 210,80 200,70 190,80'/><polygon points='200,360 210,320 200,330 190,320'/><polygon points='40,200 80,210 70,200 80,190'/><polygon points='360,200 320,210 330,200 320,190'/></g></svg>")}
+.card-art.orbit{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' fill='none' opacity='.55'><circle cx='200' cy='200' r='30' stroke-width='.7'/><circle cx='200' cy='200' r='60' stroke-width='.7'/><circle cx='200' cy='200' r='95' stroke-width='.8'/><circle cx='200' cy='200' r='135' stroke-width='.8'/><circle cx='200' cy='200' r='180' stroke-width='.9'/><circle cx='200' cy='200' r='230' stroke-width='.7' stroke-dasharray='4 6'/></g><g fill='%23c9a35f' opacity='.85'><circle cx='200' cy='65' r='4'/><circle cx='200' cy='105' r='3'/><circle cx='335' cy='200' r='4'/><circle cx='295' cy='200' r='3'/></g></svg>")}
+.card-art.mesh{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' fill='none' opacity='.45' stroke-width='.7'><polygon points='200,40 380,150 320,330 80,330 20,150'/><polygon points='200,90 330,170 290,290 110,290 70,170'/><polygon points='200,140 280,190 260,260 140,260 120,190'/><line x1='200' y1='40' x2='200' y2='360'/><line x1='20' y1='150' x2='380' y2='150'/><line x1='80' y1='330' x2='320' y2='330'/><line x1='20' y1='150' x2='320' y2='330'/><line x1='380' y1='150' x2='80' y2='330'/></g></svg>")}
+.card-art.stars{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g fill='%23c9a35f' opacity='.7'><polygon points='80,60 84,72 96,72 86,80 90,92 80,84 70,92 74,80 64,72 76,72'/><polygon points='320,120 322,128 330,128 324,132 326,140 320,135 314,140 316,132 310,128 318,128'/><polygon points='140,200 143,209 152,209 145,215 148,224 140,219 132,224 135,215 128,209 137,209'/><polygon points='280,260 283,269 292,269 285,275 288,284 280,279 272,284 275,275 268,269 277,269'/><polygon points='90,320 93,328 101,328 95,333 97,341 90,336 83,341 85,333 79,328 87,328'/><polygon points='340,330 342,336 348,336 343,340 345,346 340,343 335,346 337,340 332,336 338,336'/><polygon points='60,170 62,176 68,176 63,180 65,186 60,183 55,186 57,180 52,176 58,176'/><polygon points='220,90 222,96 228,96 223,100 225,106 220,103 215,106 217,100 212,96 218,96'/><polygon points='200,360 203,369 212,369 205,375 208,384 200,379 192,384 195,375 188,369 197,369'/></g></svg>")}
+.card-art.stripes{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' stroke-width='1' opacity='.45'><line x1='-50' y1='50' x2='450' y2='550'/><line x1='-50' y1='100' x2='450' y2='600'/><line x1='-50' y1='150' x2='450' y2='650'/><line x1='-50' y1='200' x2='450' y2='700'/><line x1='-50' y1='250' x2='450' y2='750'/><line x1='-50' y1='-50' x2='450' y2='450'/><line x1='-50' y1='-100' x2='450' y2='400'/><line x1='-50' y1='-150' x2='450' y2='350'/></g></svg>")}
+.card-art.waves{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' stroke-width='1' fill='none' opacity='.55'><path d='M0 80 Q 100 40, 200 80 T 400 80'/><path d='M0 140 Q 100 100, 200 140 T 400 140'/><path d='M0 200 Q 100 160, 200 200 T 400 200'/><path d='M0 260 Q 100 220, 200 260 T 400 260'/><path d='M0 320 Q 100 280, 200 320 T 400 320'/></g></svg>")}
+
+/* ===== Roster Cards ===== */
+.controls{display:flex;flex-direction:column;gap:18px;margin-bottom:32px;align-items:stretch}
+@media (min-width:880px){.controls{flex-direction:row;align-items:center;justify-content:space-between}}
+.search-wrap{position:relative;flex:1;max-width:380px}
+.search{
+  width:100%;background:transparent;border:1px solid var(--line);color:var(--text);
+  font-family:var(--mono);font-size:13px;padding:12px 18px 12px 42px;border-radius:999px;
+  letter-spacing:.04em;transition:all .25s ease;
+}
+.search:focus{outline:none;border-color:var(--gold-dim);background:rgba(255,255,255,.02)}
+.search::placeholder{color:var(--text-dimmer);text-transform:uppercase;letter-spacing:.18em;font-size:11px}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-dim);width:14px;height:14px;pointer-events:none}
+.right-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.updated-at{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dimmer)}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.filter-pill{
+  background:transparent;border:1px solid var(--line);color:var(--text-dim);
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  padding:9px 14px;border-radius:999px;cursor:pointer;transition:all .22s ease;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.filter-pill:hover{color:var(--text);border-color:var(--gold-dim)}
+.filter-pill.active{background:var(--text);color:var(--ink);border-color:var(--text)}
+.filter-pill .count{opacity:.55;font-size:9px}
+.filter-pill.active .count{opacity:.6}
+
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:22px}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.card{
+  position:relative;background:var(--paper);
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(0,0,0,.02) 0%, transparent 50%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23p)' opacity='.045'/></svg>");
+  color:var(--ink);border-radius:var(--r-lg);padding:24px 22px 22px;
+  border:1px solid var(--paper-edge);box-shadow:var(--shadow-card);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;overflow:hidden;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-card-hover)}
+.card::before{content:"";position:absolute;top:10px;left:10px;right:10px;bottom:10px;border:1px solid rgba(0,0,0,.05);border-radius:calc(var(--r-lg) - 4px);pointer-events:none;z-index:1}
+
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px;position:relative;z-index:2}
+.monogram{
+  flex-shrink:0;width:64px;height:64px;background:var(--ink);color:var(--paper);
+  border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.02em;
+  position:relative;box-shadow:0 6px 16px -6px rgba(0,0,0,.4), 0 1px 0 rgba(255,255,255,.06) inset;
+}
+.monogram::after{content:"";position:absolute;inset:4px;border:1px solid rgba(201,163,95,.3);border-radius:calc(var(--r-md) - 3px);pointer-events:none}
+.card-photo{position:relative;z-index:2;width:calc(100% + 44px);margin:-24px -22px 14px;height:200px;background-size:cover;background-position:center 15%;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.card-photo::after{content:"";position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(to bottom,transparent,var(--paper))}
+.card.has-photo .monogram{display:none}
+.card.has-photo .card-head{margin-top:-10px}
+.card.has-photo .card-art{display:none}
+.card-meta{flex:1;min-width:0;padding-top:2px}
+.flag-line{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.flag{font-size:14px;line-height:1}
+.coach-name{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.coach-role{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dim)}
+
+.conf-badge{
+  position:absolute;top:-2px;right:0;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-soft);background:rgba(0,0,0,.05);padding:4px 8px;border-radius:var(--r-sm);
+  border:1px solid rgba(0,0,0,.06);
+}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;position:relative;z-index:2}
+.stat{background:rgba(0,0,0,.025);border:1px solid rgba(0,0,0,.05);border-radius:var(--r-sm);padding:11px 12px}
+.stat.full{grid-column:1/-1}
+.stat-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.stat-val{font-family:var(--mono);font-size:17px;font-weight:500;color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat-val.dim{color:var(--ink-soft);font-weight:400}
+
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(0,0,0,.1);position:relative;z-index:2}
+.ca{font-family:var(--mono);font-size:11px;color:var(--ink-soft);letter-spacing:0;cursor:pointer;padding:6px 0;display:inline-flex;align-items:center;gap:7px;flex:1;min-width:0;transition:color .2s}
+.ca:hover{color:var(--ink)}
+.ca.empty{cursor:default;font-style:italic}
+.ca.empty:hover{color:var(--ink-soft)}
+.ca-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ca-copy{flex-shrink:0;opacity:.5;font-size:10px}
+
+.trade-btn{
+  flex-shrink:0;display:inline-flex;align-items:center;gap:6px;
+  background:var(--pitch);color:#f6f3e8;
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+  border:none;padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;transition:all .22s ease;
+}
+.trade-btn:hover{background:var(--pitch-bright);transform:translateY(-1px)}
+.trade-btn.disabled{background:rgba(0,0,0,.06);color:var(--ink-soft);pointer-events:none;font-weight:500}
+.trade-btn.large{padding:13px 22px;font-size:11px;letter-spacing:.24em}
+
+.copy-flash{position:absolute;top:14px;right:14px;background:var(--pitch);color:#f6f3e8;font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;padding:5px 10px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
+.copy-flash.show{opacity:1}
+
+.empty-state{padding:80px 20px;text-align:center;color:var(--text-dim);font-family:var(--serif);font-style:italic;font-size:18px}
+
+/* ===== Footer ===== */
+.foot{margin-top:100px;padding-top:48px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1fr;gap:36px;margin-bottom:42px}
+@media (min-width:760px){.foot-grid{grid-template-columns:2fr 1fr}}
+.foot-tagline{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--text-dim);letter-spacing:-.01em;max-width:480px;line-height:1.4;margin-bottom:18px}
+.foot-links{display:flex;flex-direction:column;gap:10px}
+.foot-link{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-decoration:none;transition:color .2s}
+.foot-link:hover{color:var(--gold-bright)}
+.foot-link .arrow{opacity:.5;margin-left:6px}
+.disclaimer{font-family:var(--sans);font-size:12px;color:var(--text-dimmer);line-height:1.7;max-width:780px}
+.disclaimer p + p{margin-top:12px}
+.disclaimer strong{color:var(--text-dim);font-weight:600}
+.disclaimer a{color:var(--text-dim);text-decoration:underline;text-decoration-color:var(--line-warm)}
+.disclaimer a:hover{color:var(--gold)}
+.disclaimer .burn-addr{font-family:var(--mono);font-size:10px;word-break:break-all;background:rgba(255,255,255,.03);padding:2px 6px;border-radius:3px}
+.foot-copyright{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--text-dimmer);text-align:center}
+
+/* ===== Stadium Sounds ===== */
+.sounds{margin:90px auto 0;padding:44px 26px 36px;position:relative;overflow:hidden}
+@media (min-width:768px){.sounds{padding:56px 56px 44px}}
+.sounds::after{
+  content:"";position:absolute;top:-30px;right:-20px;width:140px;height:140px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='%234d6b3e' opacity='.08'><path d='M50 18 L50 65 A12 12 0 1 1 38 53 A12 12 0 0 1 50 53 L50 28 L72 22 L72 56 A12 12 0 1 1 60 44 A12 12 0 0 1 72 44 Z'/></g></svg>") no-repeat center/contain;
+  pointer-events:none;
+}
+.sounds-label{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--pitch);margin-bottom:14px;font-weight:600;position:relative;z-index:1}
+.sounds-title{font-family:var(--serif);font-weight:700;font-variation-settings:"opsz" 144;font-size:clamp(38px,7vw,68px);line-height:.92;letter-spacing:-.03em;color:var(--ink);margin-bottom:10px;position:relative;z-index:1}
+.sounds-title em{font-style:italic;color:var(--pitch);font-weight:500}
+.sounds-sub{font-family:var(--serif);font-style:italic;font-weight:300;font-size:16px;color:var(--ink-soft);margin-bottom:32px;position:relative;z-index:1}
+
+.song-list{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1;margin-bottom:24px}
+.song{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:rgba(255,255,255,.45);border:1px solid rgba(0,0,0,.06);border-radius:var(--r-md);
+  padding:14px 18px;cursor:pointer;transition:all .22s ease;text-decoration:none;color:inherit;
+}
+.song:hover{background:rgba(255,255,255,.65);transform:translateX(2px);border-color:rgba(77,107,62,.25)}
+.song-meta{flex:1;min-width:0}
+.song-title{font-family:var(--serif);font-weight:500;font-size:16px;color:var(--ink);letter-spacing:-.01em;line-height:1.25;margin-bottom:3px;display:block;overflow:hidden;text-overflow:ellipsis}
+.song-artist{font-family:var(--sans);font-size:12px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.song-year{font-family:var(--mono);font-size:10px;color:var(--gold-dim);letter-spacing:.12em;margin-right:6px}
+.song-badge{
+  flex-shrink:0;background:var(--pitch);color:#f6f3e8;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+  padding:7px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;
+  transition:background .22s ease;
+}
+.song:hover .song-badge{background:var(--pitch-bright)}
+.song-badge svg{width:9px;height:9px}
+
+.song-footer{
+  margin-top:8px;padding-top:18px;border-top:1px dashed rgba(0,0,0,.1);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);
+  text-align:center;position:relative;z-index:1;
+}
+.song-footer .play-icon{display:inline-block;width:6px;height:6px;background:var(--pitch);border-radius:50%;margin-right:8px;vertical-align:middle;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+
+/* ===== Reveal animations ===== */
+.reveal{opacity:0;transform:translateY(14px);animation:reveal .9s cubic-bezier(.2,.7,.2,1) forwards}
+.reveal.d1{animation-delay:.05s}
+.reveal.d2{animation-delay:.15s}
+.reveal.d3{animation-delay:.28s}
+.reveal.d4{animation-delay:.42s}
+.reveal.d5{animation-delay:.58s}
+@keyframes reveal{to{opacity:1;transform:translateY(0)}}
+.card.fadein,.match.fadein{animation:cardIn .55s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="atmosphere">
+
+  <svg class="pitch-bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <defs>
+      <pattern id="dotgrid" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
+        <circle cx="25" cy="25" r="0.6" fill="#c9a35f" opacity=".55"/>
+      </pattern>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#dotgrid)"/>
+    <g stroke="#c9a35f" stroke-width="1.4" fill="none" opacity=".9">
+      <rect x="120" y="80" width="1360" height="840" rx="3"/>
+      <line x1="800" y1="80" x2="800" y2="920"/>
+      <circle cx="800" cy="500" r="120"/>
+      <circle cx="800" cy="500" r="3" fill="#c9a35f"/>
+      <rect x="120" y="280" width="240" height="440"/>
+      <rect x="120" y="380" width="90" height="240"/>
+      <rect x="1240" y="280" width="240" height="440"/>
+      <rect x="1390" y="380" width="90" height="240"/>
+      <path d="M360 380 A140 140 0 0 1 360 620"/>
+      <path d="M1240 380 A140 140 0 0 0 1240 620"/>
+      <path d="M120 80 A18 18 0 0 1 138 98"/>
+      <path d="M1480 80 A18 18 0 0 0 1462 98"/>
+      <path d="M120 920 A18 18 0 0 0 138 902"/>
+      <path d="M1480 920 A18 18 0 0 0 1462 902"/>
+      <circle cx="245" cy="500" r="3" fill="#c9a35f"/>
+      <circle cx="1355" cy="500" r="3" fill="#c9a35f"/>
+    </g>
+    <g stroke="#c9a35f" stroke-width="1" fill="none" opacity=".35">
+      <circle cx="500" cy="500" r="14"/>
+      <circle cx="640" cy="350" r="14"/>
+      <circle cx="640" cy="650" r="14"/>
+      <line x1="1080" y1="486" x2="1108" y2="514"/>
+      <line x1="1108" y1="486" x2="1080" y2="514"/>
+      <line x1="1180" y1="336" x2="1208" y2="364"/>
+      <line x1="1208" y1="336" x2="1180" y2="364"/>
+      <line x1="1180" y1="636" x2="1208" y2="664"/>
+      <line x1="1208" y1="636" x2="1180" y2="664"/>
+    </g>
+    <g stroke="#c9a35f" stroke-width="1.4" fill="none" opacity=".4">
+      <path d="M520 500 Q 740 380 1080 500" stroke-dasharray="8 6"/>
+      <path d="M1068 492 L1088 500 L1068 508 Z" fill="#c9a35f"/>
+    </g>
+  </svg>
+
+  <svg class="pitch-perspective" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g stroke="#c9a35f" stroke-width="1.2" fill="none" opacity=".7">
+      <path d="M120 580 L1480 580 L1180 80 L420 80 Z"/>
+      <line x1="800" y1="580" x2="800" y2="80"/>
+      <ellipse cx="800" cy="330" rx="180" ry="50"/>
+      <line x1="320" y1="430" x2="1280" y2="430" stroke-dasharray="6 6"/>
+      <line x1="240" y1="510" x2="1360" y2="510" stroke-dasharray="6 6"/>
+    </g>
+  </svg>
+
+  <svg class="arrow-drift" viewBox="0 0 600 100" aria-hidden="true">
+    <path d="M10 50 Q 200 10, 400 50 T 580 50" stroke="#c9a35f" stroke-width="1.2" fill="none" stroke-dasharray="6 6"/>
+    <path d="M570 42 L590 50 L570 58 Z" fill="#c9a35f"/>
+  </svg>
+  <svg class="arrow-drift two" viewBox="0 0 600 100" aria-hidden="true">
+    <path d="M10 50 Q 200 90, 400 50 T 580 50" stroke="#c9a35f" stroke-width="1.2" fill="none" stroke-dasharray="6 6"/>
+    <path d="M570 42 L590 50 L570 58 Z" fill="#c9a35f"/>
+  </svg>
+  <svg class="arrow-drift three" viewBox="0 0 600 100" aria-hidden="true">
+    <path d="M10 50 Q 300 25, 580 50" stroke="#c9a35f" stroke-width="1.2" fill="none" stroke-dasharray="4 8"/>
+    <path d="M570 42 L590 50 L570 58 Z" fill="#c9a35f"/>
+  </svg>
+
+  <div class="grain"></div>
+</div>
+
+<div class="wrap">
+
+  <header class="topbar reveal d1">
+    <nav class="top-links">
+      <a href="#hub">Hub</a>
+      <a href="#viewSwitch" data-shortcut="roster">Managers</a>
+      <a href="#viewSwitch" data-shortcut="schedule">Schedule</a>
+      <a href="#sounds">Sounds</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow reveal d1">
+      <span>Pump.fun</span>
+      <span class="sep"></span>
+      <span>Solana</span>
+      <span class="sep"></span>
+      <span>Football Managers</span>
+    </div>
+    <h1 class="title reveal d2"><em>Managers</em></h1>
+    <p class="tagline reveal d3">Every manager. Every nation. One ecosystem.</p>
+    <p class="lede reveal d4">A live ledger tracking every international football manager on Solana. Market data from liquidity pools, fixture lists, and a hub token that ties every coach coin together. Currently featuring all 48 managers at the 2026 World Cup.</p>
+
+    <div class="countdown-wrap reveal d5">
+      <div class="countdown-label">Tournament Kick-Off</div>
+      <div class="countdown-match"><strong>Mexico</strong> vs <strong>South Africa</strong> · June 11, 2026 · Estadio Azteca</div>
+      <div class="countdown" id="countdown">
+        <div class="cd-cell"><div class="cd-num" id="cd-days">-</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cd-hrs">-</div><div class="cd-lbl">Hrs</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cd-min">-</div><div class="cd-lbl">Min</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cd-sec">-</div><div class="cd-lbl">Sec</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub panel" id="hub">
+    <div class="hub-stamp">Hub Token</div>
+
+    <div class="hub-top">
+      <div class="hub-image-wrap">
+        <img class="hub-image" id="hubImage" alt="$MANAGERS token" style="display:none" />
+        <div class="hub-image-placeholder" id="hubImagePlaceholder">
+          <div class="card-art compass"></div>
+          <div class="hub-image-mark">$</div>
+          <div class="hub-image-foot">$MANAGERS</div>
+        </div>
+      </div>
+
+      <div class="hub-head">
+        <div class="hub-label">Every Manager Funds The Hub</div>
+        <h2 class="hub-ticker">$MANAGERS</h2>
+        <p class="hub-name">The hub token of the Managers ecosystem.</p>
+        <p class="hub-body"><strong>50%</strong> of creator fees from every manager coin is routed back to buy and burn $MANAGERS. The remaining <strong>50%</strong> is spent on marketing and operations. The ecosystem funds itself through its own trading volume, not external capital, not team allocations. Every nation runs through its manager. Every manager runs through here. <em>Not financial advice and not a guarantee of on-chain routing.</em></p>
+      </div>
+    </div>
+
+    <div class="hub-contract">
+      <div class="hub-ca-label">Contract (Mint)</div>
+      <span class="hub-ca empty" id="hubCa">To be announced</span>
+      <div class="hub-cta-row" id="hubCtaRow" style="display:none">
+        <a class="trade-btn large" id="hubTrade" target="_blank" rel="noopener">Trade on Pump.fun</a>
+      </div>
+    </div>
+
+    <div class="hub-stats" id="hubStats">
+      <div class="hub-stat">
+        <div class="hub-stat-lbl">Market Cap</div>
+        <div class="hub-stat-val dim" id="hubMC">-</div>
+      </div>
+      <div class="hub-stat">
+        <div class="hub-stat-lbl">24h Volume</div>
+        <div class="hub-stat-val dim" id="hubVol">-</div>
+      </div>
+      <div class="hub-stat">
+        <div class="hub-stat-lbl">Price</div>
+        <div class="hub-stat-val dim" id="hubPrice">-</div>
+      </div>
+    </div>
+
+    <div class="hub-burn" id="hubBurnBox">
+      <div class="hub-burn-row">
+        <span class="hub-burn-lbl">Total Burned</span>
+        <span class="hub-burn-val" id="hubBurnVal">- $MANAGERS</span>
+      </div>
+      <div class="hub-burn-foot">Live SPL balance at the canonical Solana incinerator address.</div>
+    </div>
+
+    <div class="hub-venues" id="hubVenues" style="display:none">
+      <div class="hub-venues-lbl">Trade $MANAGERS · Same mint, pick your venue</div>
+      <div class="venue-row" id="venueRow"></div>
+    </div>
+  </section>
+
+  <div class="view-switch" id="viewSwitch">
+    <button class="view-btn active" data-view="roster">
+      <span class="vb-label">Managers</span>
+      <span class="vb-count">48</span>
+    </button>
+    <button class="view-btn" data-view="schedule">
+      <span class="vb-label">Schedule</span>
+      <span class="vb-count">72</span>
+    </button>
+  </div>
+
+  <section id="roster" class="view-pane active">
+    <div class="controls">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" class="search" id="search" placeholder="Search manager or country" autocomplete="off" />
+      </div>
+      <div class="right-controls">
+        <span class="updated-at" id="updatedAt">Loading…</span>
+      </div>
+    </div>
+
+    <div class="filters" id="filters"></div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="schedule view-pane" id="schedule">
+    <header class="section-head">
+      <div>
+        <h2 class="section-title">Match <em>schedule</em></h2>
+        <div class="section-sub">Group stage · 72 matches · Times ET</div>
+      </div>
+      <a class="section-link" href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/scores-fixtures" target="_blank" rel="noopener">Full FIFA fixtures →</a>
+    </header>
+
+    <div class="day-tabs" id="dayTabs"></div>
+
+    <div id="scheduleBody"></div>
+
+    <div class="knockout-section">
+      <header class="section-head" style="margin-bottom:24px">
+        <div>
+          <h3 class="section-title" style="font-size:clamp(24px,4vw,36px)">The <em>knockouts</em></h3>
+          <div class="section-sub">Opponents confirmed after group stage</div>
+        </div>
+      </header>
+      <div class="knockout-grid" id="knockoutGrid"></div>
+    </div>
+  </section>
+
+  <section class="sounds panel" id="sounds">
+    <div class="sounds-label">Stadium Sounds</div>
+    <h2 class="sounds-title">The <em>anthems</em></h2>
+    <p class="sounds-sub">Classic tournament anthems from every World Cup since 1998. Tap any track to open it on YouTube.</p>
+
+    <div class="song-list" id="songList"></div>
+
+    <div class="song-footer">
+      <span class="play-icon"></span>
+      Each link opens YouTube's official upload in a new tab
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-tagline">A scouting hub for international football managers on Solana, and a single mint that feeds the whole ecosystem.</div>
+      </div>
+      <div class="foot-links">
+        <a class="foot-link" href="#" id="linkTwitter">X (Twitter) <span class="arrow">→</span></a>
+        <a class="foot-link" href="#" id="linkDex">DexScreener (hub pair) <span class="arrow">→</span></a>
+        <a class="foot-link" href="#" id="linkWatchlist">48-manager watchlist <span class="arrow">→</span></a>
+        <a class="foot-link" href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026" target="_blank" rel="noopener">FIFA · Official tournament <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <p><strong>Disclaimer.</strong> Managers is an independent fan project. It is not affiliated with FIFA, any national team, federation, manager, or Pump.fun. Information here is not financial or legal advice. Digital tokens are highly risky; you may lose all funds you use to trade.</p>
+      <p>The match schedule shown is unofficial and provided for convenience. Confirm kickoffs, venues and times on FIFA's official site. Market data from third-party APIs (DexScreener, Solana RPC) may be delayed or inaccurate.</p>
+      <p>Hub burn totals, when configured, read the current SPL balance held at the canonical dead address <span class="burn-addr">1nc1nerator11111111111111111111111111111111</span> for the $MANAGERS mint. The balance there is verifiable on any Solana explorer.</p>
+    </div>
+
+    <div class="foot-copyright">© 2026 Managers</div>
+  </footer>
+
+</div>
+
+<script>
+/* ============================================================
+   COACHES DATA
+   ============================================================ */
+const COACHES = [
+  {n:"Vladimir Petković",    c:"Algeria",                code:"DZ", flag:"🇩🇿", conf:"CAF",      ca:"", url:""},
+  {n:"Lionel Scaloni",       c:"Argentina",              code:"AR", flag:"🇦🇷", conf:"CONMEBOL", ca:"", url:""},
+  {n:"Tony Popovic",         c:"Australia",              code:"AU", flag:"🇦🇺", conf:"AFC",      ca:"", url:""},
+  {n:"Ralf Rangnick",        c:"Austria",                code:"AT", flag:"🇦🇹", conf:"UEFA",     ca:"", url:""},
+  {n:"Rudi Garcia",          c:"Belgium",                code:"BE", flag:"🇧🇪", conf:"UEFA",     ca:"", url:""},
+  {n:"Sergej Barbarez",      c:"Bosnia and Herzegovina", code:"BA", flag:"🇧🇦", conf:"UEFA",     ca:"", url:""},
+  {n:"Carlo Ancelotti",      c:"Brazil",                 code:"BR", flag:"🇧🇷", conf:"CONMEBOL", ca:"", url:""},
+  {n:"Jesse Marsch",         c:"Canada",                 code:"CA", flag:"🇨🇦", conf:"CONCACAF", ca:"", url:""},
+  {n:"Bubista",              c:"Cape Verde",             code:"CV", flag:"🇨🇻", conf:"CAF",      ca:"", url:""},
+  {n:"Néstor Lorenzo",       c:"Colombia",               code:"CO", flag:"🇨🇴", conf:"CONMEBOL", ca:"", url:""},
+  {n:"Zlatko Dalić",         c:"Croatia",                code:"HR", flag:"🇭🇷", conf:"UEFA",     ca:"", url:""},
+  {n:"Dick Advocaat",        c:"Curaçao",                code:"CW", flag:"🇨🇼", conf:"CONCACAF", ca:"", url:""},
+  {n:"Miroslav Koubek",      c:"Czech Republic",         code:"CZ", flag:"🇨🇿", conf:"UEFA",     ca:"", url:""},
+  {n:"Sébastien Desabre",    c:"DR Congo",               code:"CD", flag:"🇨🇩", conf:"CAF",      ca:"", url:""},
+  {n:"Sebastián Beccacece",  c:"Ecuador",                code:"EC", flag:"🇪🇨", conf:"CONMEBOL", ca:"", url:""},
+  {n:"Hossam Hassan",        c:"Egypt",                  code:"EG", flag:"🇪🇬", conf:"CAF",      ca:"", url:""},
+  {n:"Thomas Tuchel",        c:"England",                code:"GB-ENG", flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", conf:"UEFA", ca:"", url:""},
+  {n:"Didier Deschamps",     c:"France",                 code:"FR", flag:"🇫🇷", conf:"UEFA",     ca:"", url:""},
+  {n:"Julian Nagelsmann",    c:"Germany",                code:"DE", flag:"🇩🇪", conf:"UEFA",     ca:"", url:""},
+  {n:"Carlos Queiroz",       c:"Ghana",                  code:"GH", flag:"🇬🇭", conf:"CAF",      ca:"", url:""},
+  {n:"Sébastien Migné",      c:"Haiti",                  code:"HT", flag:"🇭🇹", conf:"CONCACAF", ca:"", url:""},
+  {n:"Amir Ghalenoei",       c:"Iran",                   code:"IR", flag:"🇮🇷", conf:"AFC",      ca:"", url:""},
+  {n:"Graham Arnold",        c:"Iraq",                   code:"IQ", flag:"🇮🇶", conf:"AFC",      ca:"", url:""},
+  {n:"Emerse Faé",           c:"Ivory Coast",            code:"CI", flag:"🇨🇮", conf:"CAF",      ca:"", url:""},
+  {n:"Hajime Moriyasu",      c:"Japan",                  code:"JP", flag:"🇯🇵", conf:"AFC",      ca:"", url:""},
+  {n:"Jamal Sellami",        c:"Jordan",                 code:"JO", flag:"🇯🇴", conf:"AFC",      ca:"", url:""},
+  {n:"Hong Myung-bo",        c:"Korea Republic",         code:"KR", flag:"🇰🇷", conf:"AFC",      ca:"", url:""},
+  {n:"Javier Aguirre",       c:"Mexico",                 code:"MX", flag:"🇲🇽", conf:"CONCACAF", ca:"", url:""},
+  {n:"Walid Regragui",       c:"Morocco",                code:"MA", flag:"🇲🇦", conf:"CAF",      ca:"", url:""},
+  {n:"Ronald Koeman",        c:"Netherlands",            code:"NL", flag:"🇳🇱", conf:"UEFA",     ca:"", url:""},
+  {n:"Darren Bazeley",       c:"New Zealand",            code:"NZ", flag:"🇳🇿", conf:"OFC",      ca:"", url:""},
+  {n:"Ståle Solbakken",      c:"Norway",                 code:"NO", flag:"🇳🇴", conf:"UEFA",     ca:"", url:""},
+  {n:"Thomas Christiansen",  c:"Panama",                 code:"PA", flag:"🇵🇦", conf:"CONCACAF", ca:"", url:""},
+  {n:"Gustavo Alfaro",       c:"Paraguay",               code:"PY", flag:"🇵🇾", conf:"CONMEBOL", ca:"", url:""},
+  {n:"Roberto Martínez",     c:"Portugal",               code:"PT", flag:"🇵🇹", conf:"UEFA",     ca:"", url:""},
+  {n:"Julen Lopetegui",      c:"Qatar",                  code:"QA", flag:"🇶🇦", conf:"AFC",      ca:"", url:""},
+  {n:"Giorgios Donis",       c:"Saudi Arabia",           code:"SA", flag:"🇸🇦", conf:"AFC",      ca:"", url:""},
+  {n:"Steve Clarke",         c:"Scotland",               code:"GB-SCT", flag:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", conf:"UEFA", ca:"", url:""},
+  {n:"Pape Thiaw",           c:"Senegal",                code:"SN", flag:"🇸🇳", conf:"CAF",      ca:"", url:""},
+  {n:"Hugo Broos",           c:"South Africa",           code:"ZA", flag:"🇿🇦", conf:"CAF",      ca:"", url:""},
+  {n:"Luis de la Fuente",    c:"Spain",                  code:"ES", flag:"🇪🇸", conf:"UEFA",     ca:"", url:""},
+  {n:"Graham Potter",        c:"Sweden",                 code:"SE", flag:"🇸🇪", conf:"UEFA",     ca:"", url:""},
+  {n:"Murat Yakin",          c:"Switzerland",            code:"CH", flag:"🇨🇭", conf:"UEFA",     ca:"", url:""},
+  {n:"Sami Trabelsi",        c:"Tunisia",                code:"TN", flag:"🇹🇳", conf:"CAF",      ca:"", url:""},
+  {n:"Vincenzo Montella",    c:"Turkey",                 code:"TR", flag:"🇹🇷", conf:"UEFA",     ca:"", url:""},
+  {n:"Marcelo Bielsa",       c:"Uruguay",                code:"UY", flag:"🇺🇾", conf:"CONMEBOL", ca:"", url:""},
+  {n:"Mauricio Pochettino",  c:"USA",                    code:"US", flag:"🇺🇸", conf:"CONCACAF", ca:"", url:""},
+  {n:"Fabio Cannavaro",      c:"Uzbekistan",             code:"UZ", flag:"🇺🇿", conf:"AFC",      ca:"", url:""}
+];
+
+const CONFEDERATIONS = ["UEFA","CONMEBOL","CONCACAF","CAF","AFC","OFC"];
+
+const COACH_IMAGES = {
+  "DZ":"./assets/coaches/dz.png",
+  "AT":"./assets/coaches/at.png",
+  "BE":"./assets/coaches/be.png",
+  "CA":"./assets/coaches/ca-country.png",
+  "CV":"./assets/coaches/cv.png",
+  "CO":"./assets/coaches/co.png",
+  "HR":"./assets/coaches/hr.png",
+  "EC":"./assets/coaches/ec.png",
+  "DE":"./assets/coaches/de.png",
+  "GH":"./assets/coaches/gh.png",
+  "IR":"./assets/coaches/ir.png",
+  "JP":"./assets/coaches/jp.png",
+  "MX":"./assets/coaches/mx.png",
+  "NL":"./assets/coaches/nl.png",
+  "NO":"./assets/coaches/no.png",
+  "QA":"./assets/coaches/qa.png",
+  "GB-SCT":"./assets/coaches/gb-sct.png",
+  "ZA":"./assets/coaches/za.png",
+  "UY":"./assets/coaches/uy.png",
+  "US":"./assets/coaches/us.png"
+};
+
+/* ============================================================
+   HUB TOKEN -fill these in when launched
+   ============================================================ */
+const HUB = {
+  ca: "",          // $MANAGERS mint address -fill at launch
+  url: "",         // optional override; defaults to https://pump.fun/coin/{ca}
+  image: "./assets/manager-logo.png",
+  twitter: "",     // optional X/Twitter URL
+  venues: {
+    mexc:   "",    // optional URL once listed
+    kucoin: "",
+    bitget: "",
+    bitrue: ""
+  }
+};
+
+/* ============================================================
+   MATCH SCHEDULE - World Cup 2026 group stage (72 fixtures)
+   Times are kickoff in ET. Country names match COACHES.c exactly.
+   ============================================================ */
+const MATCHES = [
+  // Jun 11 -Day 1
+  {d:"2026-06-11", t:"3:00 PM ET",   g:"A", m:1, a:"Mexico",             b:"South Africa",          v:"Estadio Azteca",          city:"Mexico City"},
+  {d:"2026-06-11", t:"10:00 PM ET",  g:"A", m:1, a:"Korea Republic",     b:"Czech Republic",        v:"Estadio Akron",           city:"Zapopan"},
+  // Jun 12
+  {d:"2026-06-12", t:"3:00 PM ET",   g:"B", m:1, a:"Canada",             b:"Bosnia and Herzegovina", v:"BMO Field",              city:"Toronto"},
+  {d:"2026-06-12", t:"9:00 PM ET",   g:"D", m:1, a:"USA",                b:"Paraguay",              v:"SoFi Stadium",            city:"Inglewood"},
+  // Jun 13
+  {d:"2026-06-13", t:"3:00 PM ET",   g:"B", m:1, a:"Qatar",              b:"Switzerland",           v:"Levi's Stadium",          city:"Santa Clara"},
+  {d:"2026-06-13", t:"6:00 PM ET",   g:"C", m:1, a:"Brazil",             b:"Morocco",               v:"MetLife Stadium",         city:"East Rutherford"},
+  {d:"2026-06-13", t:"9:00 PM ET",   g:"C", m:1, a:"Haiti",              b:"Scotland",              v:"Gillette Stadium",        city:"Foxborough"},
+  // Jun 14
+  {d:"2026-06-14", t:"12:00 PM ET",  g:"D", m:1, a:"Australia",          b:"Turkey",                v:"BC Place",                city:"Vancouver"},
+  {d:"2026-06-14", t:"1:00 PM ET",   g:"E", m:1, a:"Germany",            b:"Curaçao",               v:"NRG Stadium",             city:"Houston"},
+  {d:"2026-06-14", t:"4:00 PM ET",   g:"F", m:1, a:"Netherlands",        b:"Japan",                 v:"AT&T Stadium",            city:"Arlington"},
+  {d:"2026-06-14", t:"7:00 PM ET",   g:"E", m:1, a:"Ivory Coast",        b:"Ecuador",               v:"Lincoln Financial Field", city:"Philadelphia"},
+  {d:"2026-06-14", t:"10:00 PM ET",  g:"F", m:1, a:"Sweden",             b:"Tunisia",               v:"Estadio BBVA",            city:"Monterrey"},
+  // Jun 15
+  {d:"2026-06-15", t:"12:00 PM ET",  g:"H", m:1, a:"Spain",              b:"Cape Verde",            v:"Mercedes-Benz Stadium",   city:"Atlanta"},
+  {d:"2026-06-15", t:"3:00 PM ET",   g:"G", m:1, a:"Belgium",            b:"Egypt",                 v:"Lumen Field",             city:"Seattle"},
+  {d:"2026-06-15", t:"6:00 PM ET",   g:"H", m:1, a:"Saudi Arabia",       b:"Uruguay",               v:"Hard Rock Stadium",       city:"Miami Gardens"},
+  {d:"2026-06-15", t:"9:00 PM ET",   g:"G", m:1, a:"Iran",               b:"New Zealand",           v:"SoFi Stadium",            city:"Inglewood"},
+  // Jun 16
+  {d:"2026-06-16", t:"3:00 PM ET",   g:"I", m:1, a:"France",             b:"Senegal",               v:"MetLife Stadium",         city:"East Rutherford"},
+  {d:"2026-06-16", t:"6:00 PM ET",   g:"I", m:1, a:"Iraq",               b:"Norway",                v:"Gillette Stadium",        city:"Foxborough"},
+  {d:"2026-06-16", t:"9:00 PM ET",   g:"J", m:1, a:"Argentina",          b:"Algeria",               v:"Arrowhead Stadium",       city:"Kansas City"},
+  // Jun 17
+  {d:"2026-06-17", t:"12:00 AM ET",  g:"J", m:1, a:"Austria",            b:"Jordan",                v:"Levi's Stadium",          city:"Santa Clara"},
+  {d:"2026-06-17", t:"1:00 PM ET",   g:"K", m:1, a:"Portugal",           b:"DR Congo",              v:"NRG Stadium",             city:"Houston"},
+  {d:"2026-06-17", t:"4:00 PM ET",   g:"L", m:1, a:"England",            b:"Croatia",               v:"AT&T Stadium",            city:"Arlington"},
+  {d:"2026-06-17", t:"7:00 PM ET",   g:"L", m:1, a:"Ghana",              b:"Panama",                v:"BMO Field",               city:"Toronto"},
+  {d:"2026-06-17", t:"10:00 PM ET",  g:"K", m:1, a:"Uzbekistan",         b:"Colombia",              v:"Estadio Azteca",          city:"Mexico City"},
+  // Jun 18 -Matchday 2 begins
+  {d:"2026-06-18", t:"12:00 PM ET",  g:"A", m:2, a:"Czech Republic",     b:"South Africa",          v:"Mercedes-Benz Stadium",   city:"Atlanta"},
+  {d:"2026-06-18", t:"3:00 PM ET",   g:"B", m:2, a:"Switzerland",        b:"Bosnia and Herzegovina", v:"SoFi Stadium",           city:"Inglewood"},
+  {d:"2026-06-18", t:"6:00 PM ET",   g:"B", m:2, a:"Canada",             b:"Qatar",                 v:"BC Place",                city:"Vancouver"},
+  {d:"2026-06-18", t:"9:00 PM ET",   g:"A", m:2, a:"Mexico",             b:"Korea Republic",        v:"Estadio Akron",           city:"Zapopan"},
+  // Jun 19
+  {d:"2026-06-19", t:"3:00 PM ET",   g:"D", m:2, a:"USA",                b:"Australia",             v:"Lumen Field",             city:"Seattle"},
+  {d:"2026-06-19", t:"6:00 PM ET",   g:"C", m:2, a:"Scotland",           b:"Morocco",               v:"Gillette Stadium",        city:"Foxborough"},
+  {d:"2026-06-19", t:"8:30 PM ET",   g:"C", m:2, a:"Brazil",             b:"Haiti",                 v:"Lincoln Financial Field", city:"Philadelphia"},
+  {d:"2026-06-19", t:"11:00 PM ET",  g:"D", m:2, a:"Turkey",             b:"Paraguay",              v:"Levi's Stadium",          city:"Santa Clara"},
+  // Jun 20
+  {d:"2026-06-20", t:"1:00 PM ET",   g:"F", m:2, a:"Netherlands",        b:"Sweden",                v:"NRG Stadium",             city:"Houston"},
+  {d:"2026-06-20", t:"4:00 PM ET",   g:"E", m:2, a:"Germany",            b:"Ivory Coast",           v:"BMO Field",               city:"Toronto"},
+  {d:"2026-06-20", t:"8:00 PM ET",   g:"E", m:2, a:"Ecuador",            b:"Curaçao",               v:"Arrowhead Stadium",       city:"Kansas City"},
+  // Jun 21
+  {d:"2026-06-21", t:"12:00 AM ET",  g:"F", m:2, a:"Tunisia",            b:"Japan",                 v:"Estadio BBVA",            city:"Monterrey"},
+  {d:"2026-06-21", t:"12:00 PM ET",  g:"H", m:2, a:"Spain",              b:"Saudi Arabia",          v:"Mercedes-Benz Stadium",   city:"Atlanta"},
+  {d:"2026-06-21", t:"3:00 PM ET",   g:"G", m:2, a:"Belgium",            b:"Iran",                  v:"SoFi Stadium",            city:"Inglewood"},
+  {d:"2026-06-21", t:"6:00 PM ET",   g:"H", m:2, a:"Uruguay",            b:"Cape Verde",            v:"Hard Rock Stadium",       city:"Miami Gardens"},
+  {d:"2026-06-21", t:"9:00 PM ET",   g:"G", m:2, a:"New Zealand",        b:"Egypt",                 v:"BC Place",                city:"Vancouver"},
+  // Jun 22
+  {d:"2026-06-22", t:"1:00 PM ET",   g:"J", m:2, a:"Argentina",          b:"Austria",               v:"AT&T Stadium",            city:"Arlington"},
+  {d:"2026-06-22", t:"5:00 PM ET",   g:"I", m:2, a:"France",             b:"Iraq",                  v:"Lincoln Financial Field", city:"Philadelphia"},
+  {d:"2026-06-22", t:"8:00 PM ET",   g:"I", m:2, a:"Norway",             b:"Senegal",               v:"MetLife Stadium",         city:"East Rutherford"},
+  {d:"2026-06-22", t:"11:00 PM ET",  g:"J", m:2, a:"Jordan",             b:"Algeria",               v:"Levi's Stadium",          city:"Santa Clara"},
+  // Jun 23
+  {d:"2026-06-23", t:"1:00 PM ET",   g:"K", m:2, a:"Portugal",           b:"Uzbekistan",            v:"NRG Stadium",             city:"Houston"},
+  {d:"2026-06-23", t:"4:00 PM ET",   g:"L", m:2, a:"England",            b:"Ghana",                 v:"Gillette Stadium",        city:"Foxborough"},
+  {d:"2026-06-23", t:"7:00 PM ET",   g:"L", m:2, a:"Panama",             b:"Croatia",               v:"BMO Field",               city:"Toronto"},
+  {d:"2026-06-23", t:"10:00 PM ET",  g:"K", m:2, a:"Colombia",           b:"DR Congo",              v:"Estadio Akron",           city:"Zapopan"},
+  // Jun 24 -Matchday 3 begins
+  {d:"2026-06-24", t:"3:00 PM ET",   g:"B", m:3, a:"Switzerland",        b:"Canada",                v:"BC Place",                city:"Vancouver"},
+  {d:"2026-06-24", t:"3:00 PM ET",   g:"B", m:3, a:"Bosnia and Herzegovina", b:"Qatar",             v:"Lumen Field",             city:"Seattle"},
+  {d:"2026-06-24", t:"6:00 PM ET",   g:"C", m:3, a:"Scotland",           b:"Brazil",                v:"Hard Rock Stadium",       city:"Miami Gardens"},
+  {d:"2026-06-24", t:"6:00 PM ET",   g:"C", m:3, a:"Morocco",            b:"Haiti",                 v:"Mercedes-Benz Stadium",   city:"Atlanta"},
+  {d:"2026-06-24", t:"9:00 PM ET",   g:"A", m:3, a:"Czech Republic",     b:"Mexico",                v:"Estadio Azteca",          city:"Mexico City"},
+  {d:"2026-06-24", t:"9:00 PM ET",   g:"A", m:3, a:"South Africa",       b:"Korea Republic",        v:"Estadio BBVA",            city:"Monterrey"},
+  // Jun 25
+  {d:"2026-06-25", t:"4:00 PM ET",   g:"E", m:3, a:"Curaçao",            b:"Ivory Coast",           v:"Lincoln Financial Field", city:"Philadelphia"},
+  {d:"2026-06-25", t:"4:00 PM ET",   g:"E", m:3, a:"Ecuador",            b:"Germany",               v:"MetLife Stadium",         city:"East Rutherford"},
+  {d:"2026-06-25", t:"7:00 PM ET",   g:"F", m:3, a:"Japan",              b:"Sweden",                v:"AT&T Stadium",            city:"Arlington"},
+  {d:"2026-06-25", t:"7:00 PM ET",   g:"F", m:3, a:"Tunisia",            b:"Netherlands",           v:"Arrowhead Stadium",       city:"Kansas City"},
+  {d:"2026-06-25", t:"10:00 PM ET",  g:"D", m:3, a:"Turkey",             b:"USA",                   v:"SoFi Stadium",            city:"Inglewood"},
+  {d:"2026-06-25", t:"10:00 PM ET",  g:"D", m:3, a:"Paraguay",           b:"Australia",             v:"Levi's Stadium",          city:"Santa Clara"},
+  // Jun 26
+  {d:"2026-06-26", t:"3:00 PM ET",   g:"I", m:3, a:"Norway",             b:"France",                v:"Gillette Stadium",        city:"Foxborough"},
+  {d:"2026-06-26", t:"3:00 PM ET",   g:"I", m:3, a:"Senegal",            b:"Iraq",                  v:"BMO Field",               city:"Toronto"},
+  {d:"2026-06-26", t:"8:00 PM ET",   g:"H", m:3, a:"Cape Verde",         b:"Saudi Arabia",          v:"NRG Stadium",             city:"Houston"},
+  {d:"2026-06-26", t:"8:00 PM ET",   g:"H", m:3, a:"Uruguay",            b:"Spain",                 v:"Estadio Akron",           city:"Zapopan"},
+  {d:"2026-06-26", t:"11:00 PM ET",  g:"G", m:3, a:"Egypt",              b:"Iran",                  v:"Lumen Field",             city:"Seattle"},
+  {d:"2026-06-26", t:"11:00 PM ET",  g:"G", m:3, a:"New Zealand",        b:"Belgium",               v:"BC Place",                city:"Vancouver"},
+  // Jun 27
+  {d:"2026-06-27", t:"5:00 PM ET",   g:"L", m:3, a:"Panama",             b:"England",               v:"MetLife Stadium",         city:"East Rutherford"},
+  {d:"2026-06-27", t:"5:00 PM ET",   g:"L", m:3, a:"Croatia",            b:"Ghana",                 v:"Lincoln Financial Field", city:"Philadelphia"},
+  {d:"2026-06-27", t:"7:30 PM ET",   g:"K", m:3, a:"Colombia",           b:"Portugal",              v:"Hard Rock Stadium",       city:"Miami Gardens"},
+  {d:"2026-06-27", t:"7:30 PM ET",   g:"K", m:3, a:"DR Congo",           b:"Uzbekistan",            v:"Mercedes-Benz Stadium",   city:"Atlanta"},
+  {d:"2026-06-27", t:"10:00 PM ET",  g:"J", m:3, a:"Algeria",            b:"Austria",               v:"Arrowhead Stadium",       city:"Kansas City"},
+  {d:"2026-06-27", t:"10:00 PM ET",  g:"J", m:3, a:"Jordan",             b:"Argentina",             v:"AT&T Stadium",            city:"Arlington"}
+];
+
+/* Knockout placeholders (opponents TBD until group stage ends) */
+const KNOCKOUT = [
+  {stage:"Round of 32", date:"Jun 28",  city:"Inglewood"},
+  {stage:"Round of 32", date:"Jun 29",  city:"Houston · Foxborough · Monterrey"},
+  {stage:"Round of 32", date:"Jun 30",  city:"Arlington · East Rutherford · Mexico City"},
+  {stage:"Round of 32", date:"Jul 1",   city:"Atlanta · Seattle · Santa Clara"},
+  {stage:"Round of 32", date:"Jul 2",   city:"Inglewood · Toronto · Vancouver"},
+  {stage:"Round of 32", date:"Jul 3",   city:"Arlington · Miami Gardens · Kansas City"},
+  {stage:"Round of 16", date:"Jul 4",   city:"Houston · Philadelphia"},
+  {stage:"Round of 16", date:"Jul 5",   city:"East Rutherford · Mexico City"},
+  {stage:"Round of 16", date:"Jul 6",   city:"Arlington · Seattle"},
+  {stage:"Round of 16", date:"Jul 7",   city:"Atlanta · Vancouver"},
+  {stage:"Quarterfinal", date:"Jul 9",  city:"Foxborough"},
+  {stage:"Quarterfinal", date:"Jul 10", city:"Inglewood"},
+  {stage:"Quarterfinal", date:"Jul 11", city:"Miami Gardens · Kansas City"},
+  {stage:"Semifinal",    date:"Jul 14", city:"Arlington"},
+  {stage:"Semifinal",    date:"Jul 15", city:"Atlanta"},
+  {stage:"Third-Place",  date:"Jul 18", city:"Miami Gardens"},
+  {stage:"Final",        date:"Jul 19", city:"East Rutherford"}
+];
+
+/* ============================================================
+   STADIUM SOUNDS -official tournament anthems
+   Each opens a YouTube search (always finds the official video).
+   ============================================================ */
+const ANTHEMS = [
+  { title: "Hayya Hayya (Better Together)", artist: "Trinidad Cardona, Davido, Aisha",                year: 2022 },
+  { title: "Tukoh Taka",                    artist: "Nicki Minaj, Maluma, Myriam Fares",              year: 2022 },
+  { title: "Dreamers",                      artist: "Jung Kook (BTS) ft. Fahad Al Kubaisi",           year: 2022 },
+  { title: "Arhbo",                         artist: "Ozuna & GIMS",                                   year: 2022 },
+  { title: "Live It Up",                    artist: "Nicky Jam ft. Will Smith & Era Istrefi",         year: 2018 },
+  { title: "We Are One (Ole Ola)",          artist: "Pitbull ft. Jennifer Lopez & Claudia Leitte",    year: 2014 },
+  { title: "Dare (La La La)",               artist: "Shakira ft. Carlinhos Brown",                    year: 2014 },
+  { title: "Waka Waka (This Time for Africa)", artist: "Shakira ft. Freshlyground",                   year: 2010 },
+  { title: "Wavin' Flag (Celebration Mix)", artist: "K'NAAN",                                         year: 2010 },
+  { title: "The Time of Our Lives",         artist: "Il Divo & Toni Braxton",                         year: 2006 },
+  { title: "The Cup of Life",               artist: "Ricky Martin",                                   year: 1998 }
+];
+
+/* ============================================================
+   COUNTDOWN
+   ============================================================ */
+const KICKOFF = new Date("2026-06-11T15:00:00-05:00"); // 3 PM ET = local Mexico City CDT
+
+function tickCountdown(){
+  const now = new Date();
+  let diff = KICKOFF - now;
+  if (diff < 0) diff = 0;
+  document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2,"0");
+  document.getElementById("cd-hrs").textContent  = String(Math.floor(diff / 3600000) % 24).padStart(2,"0");
+  document.getElementById("cd-min").textContent  = String(Math.floor(diff / 60000) % 60).padStart(2,"0");
+  document.getElementById("cd-sec").textContent  = String(Math.floor(diff / 1000) % 60).padStart(2,"0");
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function initials(name){
+  const parts = name.split(/\s+/).filter(Boolean);
+  if (parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0] + parts[parts.length-1][0]).toUpperCase();
+}
+function fmtMoney(n){
+  if (n == null || isNaN(n)) return "-";
+  if (n >= 1e9) return "$" + (n/1e9).toFixed(2) + "B";
+  if (n >= 1e6) return "$" + (n/1e6).toFixed(2) + "M";
+  if (n >= 1e3) return "$" + (n/1e3).toFixed(1) + "K";
+  return "$" + n.toFixed(0);
+}
+function fmtPrice(p){
+  if (p == null || isNaN(p)) return "-";
+  if (p === 0) return "$0";
+  if (p < 0.000001) return "$" + p.toExponential(2);
+  if (p < 0.01)    return "$" + p.toFixed(6);
+  if (p < 1)       return "$" + p.toFixed(4);
+  return "$" + p.toFixed(2);
+}
+function fmtCount(n){
+  if (n == null || isNaN(n)) return "-";
+  return n.toLocaleString("en-US", {maximumFractionDigits: 0});
+}
+function truncCa(ca){
+  if (!ca) return "to be announced";
+  if (ca.length <= 16) return ca;
+  return ca.slice(0,6) + "…" + ca.slice(-6);
+}
+function pumpUrl(ca){ return ca ? `https://pump.fun/coin/${ca}` : ""; }
+function getCoach(country){ return COACHES.find(c => c.c === country); }
+
+/* ============================================================
+   DEX SCREENER (batch)
+   ============================================================ */
+async function fetchAllTokenData(){
+  const allCas = [];
+  COACHES.forEach(c => { if (c.ca) allCas.push(c.ca); });
+  if (HUB.ca && !allCas.includes(HUB.ca)) allCas.push(HUB.ca);
+  if (allCas.length === 0) return new Map();
+
+  const chunks = [];
+  for (let i = 0; i < allCas.length; i += 30) chunks.push(allCas.slice(i, i + 30));
+
+  const results = new Map();
+  const fetches = chunks.map(async chunk => {
+    try {
+      const res = await fetch("https://api.dexscreener.com/latest/dex/tokens/" + chunk.join(","));
+      const data = await res.json();
+      if (!data.pairs) return;
+      const byCa = new Map();
+      for (const p of data.pairs){
+        if (p.chainId !== "solana") continue;
+        const ca = p.baseToken?.address;
+        if (!ca) continue;
+        if (!byCa.has(ca)) byCa.set(ca, []);
+        byCa.get(ca).push(p);
+      }
+      for (const [ca, pairs] of byCa){
+        const main = pairs.sort((a,b) =>
+          ((b.liquidity?.usd) || 0) - ((a.liquidity?.usd) || 0)
+        )[0];
+        const volume = pairs.reduce((s,p) => s + (p.volume?.h24 || 0), 0);
+        results.set(ca, {
+          price: parseFloat(main.priceUsd) || null,
+          marketCap: main.marketCap || main.fdv || null,
+          volume24h: volume || null,
+          pairAddress: main.pairAddress || null
+        });
+      }
+    } catch(e){
+      console.warn("DexScreener batch fetch failed", e);
+    }
+  });
+  await Promise.all(fetches);
+  return results;
+}
+
+/* ============================================================
+   SOLANA BURN COUNTER
+   ============================================================ */
+const BURN_ADDRESS = "1nc1nerator11111111111111111111111111111111";
+
+async function fetchBurnAmount(mintCa){
+  if (!mintCa) return null;
+  try {
+    const res = await fetch("https://api.mainnet-beta.solana.com", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "getTokenAccountsByOwner",
+        params: [
+          BURN_ADDRESS,
+          { mint: mintCa },
+          { encoding: "jsonParsed" }
+        ]
+      })
+    });
+    const data = await res.json();
+    if (!data.result || !data.result.value) return null;
+    const total = data.result.value.reduce((sum, acc) => {
+      const amt = acc.account?.data?.parsed?.info?.tokenAmount?.uiAmount;
+      return sum + (amt || 0);
+    }, 0);
+    return total;
+  } catch(e){
+    console.warn("Burn fetch failed", e);
+    return null;
+  }
+}
+
+/* ============================================================
+   ROSTER RENDER
+   ============================================================ */
+const PATTERNS = ["rays","topo","halftone","formation","compass","orbit","mesh","stars","stripes","waves"];
+let activeConf = "ALL";
+let activeQuery = "";
+
+function buildFilters(){
+  const counts = { ALL: COACHES.length };
+  CONFEDERATIONS.forEach(c => counts[c] = COACHES.filter(x => x.conf === c).length);
+  const wrap = document.getElementById("filters");
+  const pills = [{key:"ALL", label:"All"}, ...CONFEDERATIONS.map(c => ({key:c, label:c}))];
+  wrap.innerHTML = pills.map(p => `
+    <button class="filter-pill ${p.key === activeConf ? "active" : ""}" data-conf="${p.key}">
+      ${p.label}<span class="count">${counts[p.key]}</span>
+    </button>
+  `).join("");
+  wrap.querySelectorAll(".filter-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeConf = btn.dataset.conf;
+      buildFilters();
+      renderGrid();
+    });
+  });
+}
+
+function cardHtml(coach, i){
+  const hasCa = !!coach.ca;
+  const coachImg = COACH_IMAGES[coach.code];
+  const trunc = truncCa(coach.ca);
+  const tradeUrl = coach.url || pumpUrl(coach.ca);
+  const tradeAttr = tradeUrl
+    ? `href="${tradeUrl}" target="_blank" rel="noopener"`
+    : `href="#" onclick="return false"`;
+  const pattern = PATTERNS[i % PATTERNS.length];
+  return `
+  <article class="card${coachImg ? " has-photo" : ""} fadein" style="animation-delay:${(i % 12) * 30}ms" data-ca="${coach.ca}">
+    <div class="card-art ${pattern}"></div>
+    ${coachImg ? `<div class="card-photo" style="background-image:url('${coachImg}')"></div>` : ''}
+    <div class="copy-flash">Copied</div>
+    <div class="card-head">
+      <div class="monogram">${initials(coach.n)}</div>
+      <div class="card-meta">
+        <div class="flag-line"><span class="flag">${coach.flag}</span><span>${coach.c}</span></div>
+        <h3 class="coach-name">${coach.n}</h3>
+        <div class="coach-role">Manager</div>
+      </div>
+      <span class="conf-badge">${coach.conf}</span>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-lbl">Market Cap</div>
+        <div class="stat-val ${hasCa ? "" : "dim"}" data-field="mc">-</div>
+      </div>
+      <div class="stat">
+        <div class="stat-lbl">24h Volume</div>
+        <div class="stat-val ${hasCa ? "" : "dim"}" data-field="vol">-</div>
+      </div>
+      <div class="stat full">
+        <div class="stat-lbl">Price</div>
+        <div class="stat-val ${hasCa ? "" : "dim"}" data-field="price">-</div>
+      </div>
+    </div>
+    <div class="card-foot">
+      <span class="ca ${hasCa ? "" : "empty"}" data-copy="${coach.ca}">
+        <span class="ca-text">${trunc}</span>
+        ${hasCa ? '<span class="ca-copy">⧉</span>' : ''}
+      </span>
+      ${hasCa ? `<a class="trade-btn" ${tradeAttr}>Trade</a>` : `<span class="trade-btn disabled">Trade</span>`}
+    </div>
+  </article>`;
+}
+
+function renderGrid(){
+  const q = activeQuery.trim().toLowerCase();
+  const grid = document.getElementById("grid");
+  let list = COACHES.slice();
+  if (activeConf !== "ALL") list = list.filter(c => c.conf === activeConf);
+  if (q) list = list.filter(c =>
+    c.n.toLowerCase().includes(q) || c.c.toLowerCase().includes(q)
+  );
+  if (list.length === 0){
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">No managers match that search.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map((c,i) => cardHtml(c,i)).join("");
+  grid.querySelectorAll(".ca").forEach(el => {
+    el.addEventListener("click", () => {
+      const ca = el.dataset.copy;
+      if (!ca) return;
+      navigator.clipboard?.writeText(ca);
+      const flash = el.closest(".card").querySelector(".copy-flash");
+      flash.classList.add("show");
+      setTimeout(() => flash.classList.remove("show"), 1200);
+    });
+  });
+  sortGrid();
+}
+
+/* ============================================================
+   PRICE REFRESH
+   ============================================================ */
+let _refreshing = false;
+async function refreshPrices(){
+  if (_refreshing) return;
+  _refreshing = true;
+  document.getElementById("updatedAt").textContent = "Fetching\u2026";
+
+  const dataMap = await fetchAllTokenData();
+
+  // Apply data to coach cards + store mcap for sorting
+  for (const coach of COACHES){
+    if (!coach.ca) { coach._mc = null; continue; }
+    const d = dataMap.get(coach.ca) || null;
+    coach._mc = d ? d.marketCap : null;
+    applyDataToCard(coach.ca, d);
+  }
+
+  // Hub stats from same batch (burn stays separate)
+  refreshHub(dataMap);
+
+  // Sort visible cards by market cap
+  sortGrid();
+
+  const t = new Date();
+  document.getElementById("updatedAt").textContent =
+    `Last updated ${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}:${String(t.getSeconds()).padStart(2,"0")}`;
+  _refreshing = false;
+}
+
+function sortGrid(){
+  const grid = document.getElementById("grid");
+  const cards = [...grid.querySelectorAll(".card")];
+  if (cards.length === 0) return;
+  // Build ranking: cards with mcap sorted desc, then cards with CA but no data, then no CA
+  const withMc = [];
+  const withCaNoMc = [];
+  const noCa = [];
+  cards.forEach(card => {
+    const ca = card.dataset.ca;
+    if (!ca) { noCa.push(card); return; }
+    const coach = COACHES.find(c => c.ca === ca);
+    const mc = coach ? coach._mc : null;
+    if (mc != null && mc > 0) withMc.push({ card, mc });
+    else withCaNoMc.push(card);
+  });
+  withMc.sort((a,b) => b.mc - a.mc);
+  let order = 1;
+  withMc.forEach(x => x.card.style.order = order++);
+  withCaNoMc.forEach(card => card.style.order = 1000 + order++);
+  noCa.forEach(card => card.style.order = 2000 + order++);
+}
+
+function applyDataToCard(ca, data){
+  const card = document.querySelector(`.card[data-ca="${ca}"]`);
+  if (!card) return;
+  const mc    = card.querySelector('[data-field="mc"]');
+  const vol   = card.querySelector('[data-field="vol"]');
+  const price = card.querySelector('[data-field="price"]');
+  if (!data){
+    mc.textContent = "-"; vol.textContent = "-"; price.textContent = "-";
+    return;
+  }
+  countUp(mc,    fmtMoney(data.marketCap));
+  countUp(vol,   fmtMoney(data.volume24h));
+  countUp(price, fmtPrice(data.price));
+}
+
+function countUp(el, finalText){
+  el.style.transition = "opacity .2s ease";
+  el.style.opacity = "0";
+  setTimeout(() => { el.textContent = finalText; el.style.opacity = "1"; }, 180);
+}
+
+/* ============================================================
+   HUB RENDER + STATS
+   ============================================================ */
+function renderHub(){
+  // Image swap (real image vs gold-$ placeholder)
+  if (HUB.image){
+    const img = document.getElementById("hubImage");
+    img.src = HUB.image;
+    img.style.display = "block";
+    document.getElementById("hubImagePlaceholder").style.display = "none";
+  }
+
+  const caEl = document.getElementById("hubCa");
+  if (!HUB.ca){
+    return; // empty state already rendered
+  }
+  caEl.classList.remove("empty");
+  caEl.textContent = HUB.ca;
+  caEl.addEventListener("click", () => {
+    navigator.clipboard?.writeText(HUB.ca);
+    const orig = caEl.textContent;
+    caEl.textContent = "Copied";
+    setTimeout(() => caEl.textContent = HUB.ca, 1200);
+  });
+
+  // Trade CTA row
+  const ctaRow = document.getElementById("hubCtaRow");
+  const tradeBtn = document.getElementById("hubTrade");
+  tradeBtn.href = HUB.url || pumpUrl(HUB.ca);
+  ctaRow.style.display = "flex";
+
+  // Multi-exchange venues
+  const venueRow = document.getElementById("venueRow");
+  const venueList = [];
+  venueList.push({ label: "Pump.fun", url: HUB.url || pumpUrl(HUB.ca), primary: true });
+  if (HUB.venues.mexc)   venueList.push({ label: "MEXC DEX+",    url: HUB.venues.mexc });
+  if (HUB.venues.kucoin) venueList.push({ label: "KuCoin Alpha", url: HUB.venues.kucoin });
+  if (HUB.venues.bitget) venueList.push({ label: "Bitget",       url: HUB.venues.bitget });
+  if (HUB.venues.bitrue) venueList.push({ label: "Bitrue",       url: HUB.venues.bitrue });
+  venueRow.innerHTML = venueList.map(v =>
+    `<a class="venue-pill ${v.primary ? "primary" : ""}" href="${v.url}" target="_blank" rel="noopener">${v.label}</a>`
+  ).join("");
+  if (venueList.length > 1) document.getElementById("hubVenues").style.display = "block";
+}
+
+async function refreshHub(dataMap){
+  if (!HUB.ca) return;
+  const data = dataMap ? dataMap.get(HUB.ca) : null;
+  const mcEl = document.getElementById("hubMC");
+  const volEl = document.getElementById("hubVol");
+  const prEl = document.getElementById("hubPrice");
+  if (data){
+    mcEl.classList.remove("dim");
+    volEl.classList.remove("dim");
+    prEl.classList.remove("dim");
+    countUp(mcEl, fmtMoney(data.marketCap));
+    countUp(volEl, fmtMoney(data.volume24h));
+    countUp(prEl, fmtPrice(data.price));
+    if (data.pairAddress){
+      document.getElementById("linkDex").href = `https://dexscreener.com/solana/${data.pairAddress}`;
+    } else {
+      document.getElementById("linkDex").href = `https://dexscreener.com/solana/${HUB.ca}`;
+    }
+  }
+  // Burn counter is a separate Solana RPC call, runs independently
+  const burn = await fetchBurnAmount(HUB.ca);
+  if (burn != null){
+    countUp(document.getElementById("hubBurnVal"), fmtCount(burn) + " $MANAGERS");
+  }
+}
+
+/* ============================================================
+   FOOTER LINKS
+   ============================================================ */
+function renderFooterLinks(){
+  // Twitter
+  const twitterUrl = HUB.twitter || "https://x.com/managers_sol";
+  const linkTw = document.getElementById("linkTwitter");
+  linkTw.href = twitterUrl;
+  linkTw.target = "_blank";
+  linkTw.rel = "noopener";
+
+  // DexScreener
+  const linkDex = document.getElementById("linkDex");
+  if (HUB.ca){
+    linkDex.href = `https://dexscreener.com/solana/${HUB.ca}`;
+  } else {
+    linkDex.href = "https://dexscreener.com";
+  }
+  linkDex.target = "_blank";
+  linkDex.rel = "noopener";
+
+  // Watchlist link
+  const linkWl = document.getElementById("linkWatchlist");
+  const allCas = COACHES.filter(c => c.ca).map(c => c.ca);
+  if (HUB.ca) allCas.unshift(HUB.ca);
+  if (allCas.length > 0){
+    linkWl.href = "https://dexscreener.com/solana/" + allCas.slice(0, 20).join(",");
+  } else {
+    linkWl.href = "https://dexscreener.com";
+  }
+  linkWl.target = "_blank";
+  linkWl.rel = "noopener";
+}
+
+/* ============================================================
+   SCHEDULE RENDER
+   ============================================================ */
+function fmtDateLong(isoDate){
+  const d = new Date(isoDate + "T12:00:00");
+  return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+}
+function fmtDateShort(isoDate){
+  const d = new Date(isoDate + "T12:00:00");
+  return d.toLocaleDateString("en-US", { weekday: "short", day: "numeric" });
+}
+function todayIso(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+
+function teamHtml(country){
+  const coach = getCoach(country);
+  if (!coach){
+    return `<div class="team-row"><div class="team-info"><span class="team-flag">⚠️</span><div class="team-text"><span class="team-country">${country}</span><span class="team-coach">No manager found</span></div></div></div>`;
+  }
+  const hasCa = !!coach.ca;
+  const tradeUrl = coach.url || pumpUrl(coach.ca);
+  const tradeBtn = hasCa
+    ? `<a class="mini-trade" href="${tradeUrl}" target="_blank" rel="noopener">Trade</a>`
+    : `<span class="mini-trade disabled">Trade</span>`;
+  return `
+    <div class="team-row">
+      <div class="team-info">
+        <span class="team-flag">${coach.flag}</span>
+        <div class="team-text">
+          <span class="team-country">${coach.c}</span>
+          <span class="team-coach">${coach.n}</span>
+        </div>
+      </div>
+      ${tradeBtn}
+    </div>`;
+}
+
+function matchHtml(match, i){
+  const isToday = match.d === todayIso();
+  return `
+    <article class="match panel fadein ${isToday ? "today" : ""}" style="animation-delay:${(i % 8) * 35}ms">
+      <div class="match-head">
+        <div class="match-meta"><span class="group-tag">Group ${match.g}</span> · Matchday ${match.m}</div>
+        <div class="match-time">${match.t}</div>
+      </div>
+      <div class="match-teams">
+        ${teamHtml(match.a)}
+        <div class="match-vs">vs</div>
+        ${teamHtml(match.b)}
+      </div>
+      <div class="match-foot">
+        <span>${match.v}</span>
+        <span class="venue-dot"></span>
+        <span>${match.city}</span>
+      </div>
+    </article>`;
+}
+
+let activeDay = null; // null = show all
+
+function uniqueDays(){
+  return [...new Set(MATCHES.map(m => m.d))].sort();
+}
+
+function buildDayTabs(){
+  const days = uniqueDays();
+  const todayD = todayIso();
+  const wrap = document.getElementById("dayTabs");
+  const pills = [{ key:null, label:"All days", dateLbl:`${MATCHES.length}` }]
+    .concat(days.map(d => {
+      const parts = fmtDateShort(d).split(" "); // e.g. ["Thu,", "11"]
+      return { key:d, label: parts[0].replace(",",""), dateLbl: parts[1] || "", isToday: d === todayD };
+    }));
+  wrap.innerHTML = pills.map(p => `
+    <button class="day-tab ${activeDay === p.key ? "active" : ""} ${p.isToday ? "today" : ""}" data-day="${p.key == null ? "" : p.key}">
+      <span class="tab-day">${p.label}</span><span class="tab-date">${p.dateLbl}</span>
+    </button>
+  `).join("");
+  wrap.querySelectorAll(".day-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeDay = btn.dataset.day || null;
+      buildDayTabs();
+      renderSchedule();
+    });
+  });
+}
+
+function renderSchedule(){
+  const days = uniqueDays();
+  const todayD = todayIso();
+  const filtered = activeDay ? [activeDay] : days;
+  const body = document.getElementById("scheduleBody");
+  body.innerHTML = filtered.map(day => {
+    const matches = MATCHES.filter(m => m.d === day);
+    const isToday = day === todayD;
+    return `
+      <div class="day-block" id="day-${day}">
+        <div class="day-header">
+          <h3>${fmtDateLong(day)}</h3>
+          <div class="day-rule"></div>
+          <span class="day-badge ${isToday ? "today-badge" : ""}">${matches.length} match${matches.length !== 1 ? "es" : ""}${isToday ? " · Today" : ""}</span>
+        </div>
+        <div class="matches">
+          ${matches.map((m, i) => matchHtml(m, i)).join("")}
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function renderKnockout(){
+  const grid = document.getElementById("knockoutGrid");
+  grid.innerHTML = KNOCKOUT.map(ko => `
+    <div class="ko-card">
+      <div class="ko-card-stage">${ko.stage}</div>
+      <div class="ko-card-date">${ko.date}, 2026</div>
+      <div class="ko-card-venue">${ko.city}</div>
+    </div>
+  `).join("");
+}
+
+function renderSongs(){
+  const list = document.getElementById("songList");
+  list.innerHTML = ANTHEMS.map(s => {
+    const q = encodeURIComponent(`${s.title} ${s.artist} FIFA World Cup ${s.year} official`);
+    return `
+      <a class="song" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">
+        <div class="song-meta">
+          <span class="song-title">${s.title}</span>
+          <span class="song-artist"><span class="song-year">${s.year}</span>${s.artist}</span>
+        </div>
+        <span class="song-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Play
+        </span>
+      </a>`;
+  }).join("");
+}
+
+/* ============================================================
+   VIEW SWITCHER (Managers / Schedule)
+   ============================================================ */
+function setupViewSwitch(){
+  const btns = document.querySelectorAll(".view-btn");
+  const panes = {
+    roster: document.getElementById("roster"),
+    schedule: document.getElementById("schedule")
+  };
+  function activate(view){
+    btns.forEach(b => b.classList.toggle("active", b.dataset.view === view));
+    Object.entries(panes).forEach(([k, el]) => el.classList.toggle("active", k === view));
+  }
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activate(btn.dataset.view);
+      document.getElementById("viewSwitch").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  // Top-nav shortcuts (Managers/Schedule links in topbar)
+  document.querySelectorAll("[data-shortcut]").forEach(link => {
+    link.addEventListener("click", (e) => {
+      const view = link.dataset.shortcut;
+      activate(view);
+    });
+  });
+}
+setupViewSwitch();
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.getElementById("search").addEventListener("input", (e) => {
+  activeQuery = e.target.value;
+  renderGrid();
+});
+buildFilters();
+renderGrid();
+renderHub();
+renderFooterLinks();
+buildDayTabs();
+renderSchedule();
+renderKnockout();
+renderSongs();
+
+// Initial fetch + auto-refresh every 1s
+refreshPrices();
+setInterval(refreshPrices, 1_000);
+</script>
+</body>
+</html>
