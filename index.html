@@ -5,34 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Managers</title>
 <meta name="description" content="48 managers. 48 nations. 48 coins. One hub on Solana." />
+<link rel="icon" type="image/png" href="./assets/manager-logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --bg:#0b0b0d;
-  --bg-soft:#101013;
-  --surface:#15151a;
-  --surface-2:#1c1c22;
+  --bg:#0d0a18;
+  --bg-soft:#110e1f;
+  --surface:#181430;
+  --surface-2:#211d3a;
   --paper:#f1ead9;
   --paper-warm:#ebe2cd;
   --paper-edge:#d8cdb1;
   --ink:#16151a;
   --ink-soft:#3a3733;
-  --gold:#c9a35f;
-  --gold-bright:#e0b870;
-  --gold-dim:#7d6432;
-  --pitch:#4d6b3e;
-  --pitch-bright:#6a8c54;
-  --text:#ece6d8;
-  --text-dim:#8a8377;
-  --text-dimmer:#5a544b;
-  --line:#26252b;
-  --line-warm:#332e23;
-  --danger:#a85a3c;
+  --gold:#b44acd;
+  --gold-bright:#d065e8;
+  --gold-dim:#7a3a8e;
+  --pitch:#7c3aed;
+  --pitch-bright:#9558f5;
+  --text:#ede8f4;
+  --text-dim:#8a82a0;
+  --text-dimmer:#5a5470;
+  --line:#2a2545;
+  --line-warm:#352a50;
+  --danger:#c74ab8;
   --serif:'Fraunces',Georgia,serif;
   --sans:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --display:'Anton',sans-serif;
   --r-sm:6px;
   --r-md:10px;
   --r-lg:16px;
@@ -52,9 +54,9 @@ html{scroll-behavior:smooth}
 .atmosphere::before{
   content:"";position:absolute;inset:-20%;
   background:
-    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,163,95,.09), transparent 60%),
-    radial-gradient(ellipse 90% 60% at 20% 100%, rgba(77,107,62,.07), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(201,163,95,.05), transparent 70%);
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(180,74,205,.12), transparent 60%),
+    radial-gradient(ellipse 90% 60% at 20% 100%, rgba(124,58,237,.1), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(180,74,205,.07), transparent 70%);
 }
 .pitch-bg{position:absolute;top:0;left:50%;transform:translateX(-50%);width:140vw;max-width:1800px;height:auto;opacity:.32;mix-blend-mode:screen}
 @media (min-width:768px){.pitch-bg{width:110vw;opacity:.28}}
@@ -89,16 +91,16 @@ html{scroll-behavior:smooth}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
 .eyebrow .sep{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.6}
 .title{
-  font-family:var(--serif);
-  font-weight:600;
-  font-variation-settings:"opsz" 144,"SOFT" 30;
+  font-family:var(--display);
+  font-weight:700;
+  text-transform:uppercase;
   font-size:clamp(58px,15vw,180px);
-  line-height:.86;
-  letter-spacing:-.04em;
-  color:var(--text);
+  line-height:.88;
+  letter-spacing:.02em;
+  color:#fff;
   margin-bottom:32px;
 }
-.title em{font-style:italic;color:var(--gold);font-weight:400}
+.title em{font-style:normal;color:#fff;font-weight:400}
 .tagline{
   font-family:var(--serif);
   font-style:italic;
@@ -135,7 +137,7 @@ html{scroll-behavior:smooth}
   position:relative;
   overflow:hidden;
 }
-.cd-cell::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,163,95,.25),transparent)}
+.cd-cell::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(180,74,205,.25),transparent)}
 .cd-num{font-family:var(--serif);font-weight:500;font-size:clamp(34px,8vw,52px);color:var(--text);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .cd-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--text-dimmer);margin-top:10px}
 
@@ -176,7 +178,7 @@ html{scroll-behavior:smooth}
   flex-shrink:0;width:100%;max-width:320px;aspect-ratio:1;
   border-radius:var(--r-lg);overflow:hidden;
   position:relative;background:var(--ink);
-  box-shadow:0 18px 50px -18px rgba(0,0,0,.6), 0 0 0 1px rgba(201,163,95,.18), 0 0 0 6px rgba(201,163,95,.08);
+  box-shadow:0 18px 50px -18px rgba(0,0,0,.6), 0 0 0 1px rgba(180,74,205,.18), 0 0 0 6px rgba(180,74,205,.08);
 }
 @media (min-width:780px){.hub-image-wrap{width:300px;max-width:300px}}
 @media (min-width:1100px){.hub-image-wrap{width:340px;max-width:340px}}
@@ -187,8 +189,8 @@ html{scroll-behavior:smooth}
   position:absolute;inset:0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:
-    radial-gradient(circle at 30% 30%, rgba(201,163,95,.12), transparent 60%),
-    radial-gradient(circle at 70% 70%, rgba(77,107,62,.1), transparent 60%),
+    radial-gradient(circle at 30% 30%, rgba(180,74,205,.12), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(124,58,237,.1), transparent 60%),
     linear-gradient(135deg, #1a1612, #0b0a0d);
   overflow:hidden;
 }
@@ -199,7 +201,7 @@ html{scroll-behavior:smooth}
   letter-spacing:-.05em;line-height:.9;
   background:linear-gradient(180deg, var(--gold-bright), var(--gold-dim));
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:0 0 60px rgba(201,163,95,.3);
+  text-shadow:0 0 60px rgba(180,74,205,.3);
 }
 .hub-image-foot{
   position:relative;z-index:2;
@@ -210,8 +212,8 @@ html{scroll-behavior:smooth}
 .hub-head{flex:1;min-width:0;width:100%}
 .hub-label{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--pitch);margin-bottom:18px;font-weight:600}
 .hub-ticker{
-  font-family:var(--serif);font-weight:700;font-variation-settings:"opsz" 144;
-  font-size:clamp(54px,12vw,110px);line-height:.9;letter-spacing:-.04em;
+  font-family:var(--display);font-weight:400;text-transform:uppercase;
+  font-size:clamp(54px,12vw,110px);line-height:.9;letter-spacing:.02em;
   color:var(--ink);margin-bottom:8px;
 }
 @media (min-width:780px){.hub-ticker{font-size:clamp(48px,7.5vw,86px)}}
@@ -243,6 +245,22 @@ html{scroll-behavior:smooth}
 .hub-burn-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--danger)}
 .hub-burn-val{font-family:var(--serif);font-weight:600;font-size:clamp(22px,4vw,32px);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .hub-burn-foot{font-family:var(--mono);font-size:10px;color:var(--ink-soft);margin-top:6px;letter-spacing:0;word-break:break-all;opacity:.7}
+
+.burn-feed{position:relative;z-index:1;margin-top:20px}
+.burn-feed-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.burn-feed-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--danger)}
+.burn-feed-status{font-family:var(--mono);font-size:9px;color:var(--ink-soft);opacity:.6}
+.burn-feed-list{max-height:280px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+.burn-feed-list::-webkit-scrollbar{width:4px}
+.burn-feed-list::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px}
+.burn-feed-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(0,0,0,.08)}
+.burn-feed-row:last-child{border-bottom:none}
+.burn-feed-icon{font-size:16px;flex-shrink:0}
+.burn-feed-amt{font-family:var(--serif);font-weight:600;font-size:14px;color:var(--ink);flex:1;min-width:0}
+.burn-feed-time{font-family:var(--mono);font-size:10px;color:var(--ink-soft);flex-shrink:0}
+.burn-feed-tx{font-family:var(--mono);font-size:10px;color:var(--gold-dim);text-decoration:none;flex-shrink:0}
+.burn-feed-tx:hover{color:var(--danger)}
+.burn-feed-empty{font-family:var(--mono);font-size:10px;color:var(--ink-soft);padding:14px 0;text-align:center}
 
 .hub-venues{position:relative;z-index:1;margin-top:24px;padding-top:20px;border-top:1px dashed rgba(0,0,0,.12);text-align:center}
 .hub-venues-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px}
@@ -317,7 +335,7 @@ html{scroll-behavior:smooth}
 .day-header h3{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.02em;color:var(--text)}
 .day-header .day-rule{flex:1;height:1px;background:linear-gradient(90deg, var(--line), transparent)}
 .day-header .day-badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-dimmer);padding:4px 9px;border:1px solid var(--line);border-radius:999px}
-.day-header .day-badge.today-badge{color:var(--gold-bright);border-color:var(--gold-dim);background:rgba(201,163,95,.08)}
+.day-header .day-badge.today-badge{color:var(--gold-bright);border-color:var(--gold-dim);background:rgba(180,74,205,.08)}
 
 .matches{display:grid;grid-template-columns:1fr;gap:14px}
 @media (min-width:780px){.matches{grid-template-columns:repeat(2,1fr);gap:16px}}
@@ -331,7 +349,7 @@ html{scroll-behavior:smooth}
 .match-teams{display:grid;grid-template-columns:1fr;gap:10px;position:relative;z-index:2;margin-bottom:14px}
 .team-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .team-info{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
-.team-flag{font-size:24px;line-height:1;flex-shrink:0}
+.team-flag{flex-shrink:0}.team-flag .flag-img{width:26px;height:18px;border-radius:3px;object-fit:cover}
 .team-text{min-width:0;flex:1}
 .team-country{font-family:var(--serif);font-weight:500;font-size:17px;color:var(--ink);letter-spacing:-.01em;line-height:1.15;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .team-coach{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dim);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -366,16 +384,16 @@ html{scroll-behavior:smooth}
 
 /* ===== Card art patterns (10 variants) ===== */
 .card-art{position:absolute;inset:0;z-index:0;opacity:.16;pointer-events:none;background-position:center;background-repeat:no-repeat;background-size:cover;mix-blend-mode:multiply}
-.card-art.rays{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' stroke-width='1' fill='none' opacity='.7'><g transform='translate(200 200)'><line x1='0' y1='0' x2='0' y2='-220'/><line x1='0' y1='0' x2='65' y2='-210'/><line x1='0' y1='0' x2='126' y2='-180'/><line x1='0' y1='0' x2='178' y2='-130'/><line x1='0' y1='0' x2='210' y2='-65'/><line x1='0' y1='0' x2='220' y2='0'/><line x1='0' y1='0' x2='210' y2='65'/><line x1='0' y1='0' x2='178' y2='130'/><line x1='0' y1='0' x2='126' y2='180'/><line x1='0' y1='0' x2='65' y2='210'/><line x1='0' y1='0' x2='0' y2='220'/><line x1='0' y1='0' x2='-65' y2='210'/><line x1='0' y1='0' x2='-126' y2='180'/><line x1='0' y1='0' x2='-178' y2='130'/><line x1='0' y1='0' x2='-210' y2='65'/><line x1='0' y1='0' x2='-220' y2='0'/><line x1='0' y1='0' x2='-210' y2='-65'/><line x1='0' y1='0' x2='-178' y2='-130'/><line x1='0' y1='0' x2='-126' y2='-180'/><line x1='0' y1='0' x2='-65' y2='-210'/></g><circle cx='200' cy='200' r='40' stroke-width='.8'/></g></svg>")}
-.card-art.topo{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g fill='none' stroke='%23c9a35f' stroke-width='.9' opacity='.55'><ellipse cx='260' cy='260' rx='40' ry='30'/><ellipse cx='260' cy='260' rx='80' ry='62'/><ellipse cx='260' cy='260' rx='130' ry='95'/><ellipse cx='260' cy='260' rx='185' ry='135'/><ellipse cx='260' cy='260' rx='245' ry='180'/><ellipse cx='260' cy='260' rx='310' ry='230'/></g></svg>")}
-.card-art.halftone{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g fill='%23c9a35f' opacity='.6'><circle cx='30' cy='30' r='1.2'/><circle cx='70' cy='30' r='1.5'/><circle cx='110' cy='30' r='1.8'/><circle cx='150' cy='30' r='2.1'/><circle cx='190' cy='30' r='2.5'/><circle cx='230' cy='30' r='2.9'/><circle cx='270' cy='30' r='3.3'/><circle cx='310' cy='30' r='3.7'/><circle cx='350' cy='30' r='4.1'/><circle cx='30' cy='90' r='1.5'/><circle cx='70' cy='90' r='1.8'/><circle cx='110' cy='90' r='2.1'/><circle cx='150' cy='90' r='2.5'/><circle cx='190' cy='90' r='2.9'/><circle cx='230' cy='90' r='3.3'/><circle cx='270' cy='90' r='3.7'/><circle cx='310' cy='90' r='4.1'/><circle cx='350' cy='90' r='4.5'/><circle cx='30' cy='150' r='1.8'/><circle cx='70' cy='150' r='2.1'/><circle cx='110' cy='150' r='2.5'/><circle cx='150' cy='150' r='2.9'/><circle cx='190' cy='150' r='3.3'/><circle cx='230' cy='150' r='3.7'/><circle cx='270' cy='150' r='4.1'/><circle cx='310' cy='150' r='4.5'/><circle cx='350' cy='150' r='4.9'/><circle cx='30' cy='210' r='2.1'/><circle cx='70' cy='210' r='2.5'/><circle cx='110' cy='210' r='2.9'/><circle cx='150' cy='210' r='3.3'/><circle cx='190' cy='210' r='3.7'/><circle cx='230' cy='210' r='4.1'/><circle cx='270' cy='210' r='4.5'/><circle cx='310' cy='210' r='4.9'/><circle cx='350' cy='210' r='5.3'/><circle cx='30' cy='270' r='2.5'/><circle cx='70' cy='270' r='2.9'/><circle cx='110' cy='270' r='3.3'/><circle cx='150' cy='270' r='3.7'/><circle cx='190' cy='270' r='4.1'/><circle cx='230' cy='270' r='4.5'/><circle cx='270' cy='270' r='4.9'/><circle cx='310' cy='270' r='5.3'/><circle cx='350' cy='270' r='5.7'/><circle cx='30' cy='330' r='2.9'/><circle cx='70' cy='330' r='3.3'/><circle cx='110' cy='330' r='3.7'/><circle cx='150' cy='330' r='4.1'/><circle cx='190' cy='330' r='4.5'/><circle cx='230' cy='330' r='4.9'/><circle cx='270' cy='330' r='5.3'/><circle cx='310' cy='330' r='5.7'/><circle cx='350' cy='330' r='6.1'/></g></svg>")}
-.card-art.formation{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' stroke-width='.8' fill='none' opacity='.6'><rect x='40' y='40' width='320' height='320' rx='2'/><line x1='40' y1='200' x2='360' y2='200'/><circle cx='200' cy='200' r='40'/></g><g fill='%23c9a35f' opacity='.7'><circle cx='200' cy='90' r='6'/><circle cx='100' cy='150' r='6'/><circle cx='160' cy='150' r='6'/><circle cx='240' cy='150' r='6'/><circle cx='300' cy='150' r='6'/><circle cx='130' cy='240' r='6'/><circle cx='200' cy='250' r='6'/><circle cx='270' cy='240' r='6'/><circle cx='150' cy='320' r='6'/><circle cx='200' cy='335' r='6'/><circle cx='250' cy='320' r='6'/></g></svg>")}
-.card-art.compass{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' fill='none' opacity='.6'><circle cx='200' cy='200' r='160' stroke-width='1'/><circle cx='200' cy='200' r='120' stroke-width='.7'/><circle cx='200' cy='200' r='80' stroke-width='.7'/></g><g stroke='%23c9a35f' opacity='.7' stroke-width='1'><line x1='200' y1='40' x2='200' y2='360'/><line x1='40' y1='200' x2='360' y2='200'/><line x1='86' y1='86' x2='314' y2='314'/><line x1='314' y1='86' x2='86' y2='314'/></g><g fill='%23c9a35f' opacity='.8'><polygon points='200,40 210,80 200,70 190,80'/><polygon points='200,360 210,320 200,330 190,320'/><polygon points='40,200 80,210 70,200 80,190'/><polygon points='360,200 320,210 330,200 320,190'/></g></svg>")}
-.card-art.orbit{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' fill='none' opacity='.55'><circle cx='200' cy='200' r='30' stroke-width='.7'/><circle cx='200' cy='200' r='60' stroke-width='.7'/><circle cx='200' cy='200' r='95' stroke-width='.8'/><circle cx='200' cy='200' r='135' stroke-width='.8'/><circle cx='200' cy='200' r='180' stroke-width='.9'/><circle cx='200' cy='200' r='230' stroke-width='.7' stroke-dasharray='4 6'/></g><g fill='%23c9a35f' opacity='.85'><circle cx='200' cy='65' r='4'/><circle cx='200' cy='105' r='3'/><circle cx='335' cy='200' r='4'/><circle cx='295' cy='200' r='3'/></g></svg>")}
-.card-art.mesh{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' fill='none' opacity='.45' stroke-width='.7'><polygon points='200,40 380,150 320,330 80,330 20,150'/><polygon points='200,90 330,170 290,290 110,290 70,170'/><polygon points='200,140 280,190 260,260 140,260 120,190'/><line x1='200' y1='40' x2='200' y2='360'/><line x1='20' y1='150' x2='380' y2='150'/><line x1='80' y1='330' x2='320' y2='330'/><line x1='20' y1='150' x2='320' y2='330'/><line x1='380' y1='150' x2='80' y2='330'/></g></svg>")}
-.card-art.stars{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g fill='%23c9a35f' opacity='.7'><polygon points='80,60 84,72 96,72 86,80 90,92 80,84 70,92 74,80 64,72 76,72'/><polygon points='320,120 322,128 330,128 324,132 326,140 320,135 314,140 316,132 310,128 318,128'/><polygon points='140,200 143,209 152,209 145,215 148,224 140,219 132,224 135,215 128,209 137,209'/><polygon points='280,260 283,269 292,269 285,275 288,284 280,279 272,284 275,275 268,269 277,269'/><polygon points='90,320 93,328 101,328 95,333 97,341 90,336 83,341 85,333 79,328 87,328'/><polygon points='340,330 342,336 348,336 343,340 345,346 340,343 335,346 337,340 332,336 338,336'/><polygon points='60,170 62,176 68,176 63,180 65,186 60,183 55,186 57,180 52,176 58,176'/><polygon points='220,90 222,96 228,96 223,100 225,106 220,103 215,106 217,100 212,96 218,96'/><polygon points='200,360 203,369 212,369 205,375 208,384 200,379 192,384 195,375 188,369 197,369'/></g></svg>")}
-.card-art.stripes{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' stroke-width='1' opacity='.45'><line x1='-50' y1='50' x2='450' y2='550'/><line x1='-50' y1='100' x2='450' y2='600'/><line x1='-50' y1='150' x2='450' y2='650'/><line x1='-50' y1='200' x2='450' y2='700'/><line x1='-50' y1='250' x2='450' y2='750'/><line x1='-50' y1='-50' x2='450' y2='450'/><line x1='-50' y1='-100' x2='450' y2='400'/><line x1='-50' y1='-150' x2='450' y2='350'/></g></svg>")}
-.card-art.waves{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23c9a35f' stroke-width='1' fill='none' opacity='.55'><path d='M0 80 Q 100 40, 200 80 T 400 80'/><path d='M0 140 Q 100 100, 200 140 T 400 140'/><path d='M0 200 Q 100 160, 200 200 T 400 200'/><path d='M0 260 Q 100 220, 200 260 T 400 260'/><path d='M0 320 Q 100 280, 200 320 T 400 320'/></g></svg>")}
+.card-art.rays{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23b44acd' stroke-width='1' fill='none' opacity='.7'><g transform='translate(200 200)'><line x1='0' y1='0' x2='0' y2='-220'/><line x1='0' y1='0' x2='65' y2='-210'/><line x1='0' y1='0' x2='126' y2='-180'/><line x1='0' y1='0' x2='178' y2='-130'/><line x1='0' y1='0' x2='210' y2='-65'/><line x1='0' y1='0' x2='220' y2='0'/><line x1='0' y1='0' x2='210' y2='65'/><line x1='0' y1='0' x2='178' y2='130'/><line x1='0' y1='0' x2='126' y2='180'/><line x1='0' y1='0' x2='65' y2='210'/><line x1='0' y1='0' x2='0' y2='220'/><line x1='0' y1='0' x2='-65' y2='210'/><line x1='0' y1='0' x2='-126' y2='180'/><line x1='0' y1='0' x2='-178' y2='130'/><line x1='0' y1='0' x2='-210' y2='65'/><line x1='0' y1='0' x2='-220' y2='0'/><line x1='0' y1='0' x2='-210' y2='-65'/><line x1='0' y1='0' x2='-178' y2='-130'/><line x1='0' y1='0' x2='-126' y2='-180'/><line x1='0' y1='0' x2='-65' y2='-210'/></g><circle cx='200' cy='200' r='40' stroke-width='.8'/></g></svg>")}
+.card-art.topo{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g fill='none' stroke='%23b44acd' stroke-width='.9' opacity='.55'><ellipse cx='260' cy='260' rx='40' ry='30'/><ellipse cx='260' cy='260' rx='80' ry='62'/><ellipse cx='260' cy='260' rx='130' ry='95'/><ellipse cx='260' cy='260' rx='185' ry='135'/><ellipse cx='260' cy='260' rx='245' ry='180'/><ellipse cx='260' cy='260' rx='310' ry='230'/></g></svg>")}
+.card-art.halftone{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g fill='%23b44acd' opacity='.6'><circle cx='30' cy='30' r='1.2'/><circle cx='70' cy='30' r='1.5'/><circle cx='110' cy='30' r='1.8'/><circle cx='150' cy='30' r='2.1'/><circle cx='190' cy='30' r='2.5'/><circle cx='230' cy='30' r='2.9'/><circle cx='270' cy='30' r='3.3'/><circle cx='310' cy='30' r='3.7'/><circle cx='350' cy='30' r='4.1'/><circle cx='30' cy='90' r='1.5'/><circle cx='70' cy='90' r='1.8'/><circle cx='110' cy='90' r='2.1'/><circle cx='150' cy='90' r='2.5'/><circle cx='190' cy='90' r='2.9'/><circle cx='230' cy='90' r='3.3'/><circle cx='270' cy='90' r='3.7'/><circle cx='310' cy='90' r='4.1'/><circle cx='350' cy='90' r='4.5'/><circle cx='30' cy='150' r='1.8'/><circle cx='70' cy='150' r='2.1'/><circle cx='110' cy='150' r='2.5'/><circle cx='150' cy='150' r='2.9'/><circle cx='190' cy='150' r='3.3'/><circle cx='230' cy='150' r='3.7'/><circle cx='270' cy='150' r='4.1'/><circle cx='310' cy='150' r='4.5'/><circle cx='350' cy='150' r='4.9'/><circle cx='30' cy='210' r='2.1'/><circle cx='70' cy='210' r='2.5'/><circle cx='110' cy='210' r='2.9'/><circle cx='150' cy='210' r='3.3'/><circle cx='190' cy='210' r='3.7'/><circle cx='230' cy='210' r='4.1'/><circle cx='270' cy='210' r='4.5'/><circle cx='310' cy='210' r='4.9'/><circle cx='350' cy='210' r='5.3'/><circle cx='30' cy='270' r='2.5'/><circle cx='70' cy='270' r='2.9'/><circle cx='110' cy='270' r='3.3'/><circle cx='150' cy='270' r='3.7'/><circle cx='190' cy='270' r='4.1'/><circle cx='230' cy='270' r='4.5'/><circle cx='270' cy='270' r='4.9'/><circle cx='310' cy='270' r='5.3'/><circle cx='350' cy='270' r='5.7'/><circle cx='30' cy='330' r='2.9'/><circle cx='70' cy='330' r='3.3'/><circle cx='110' cy='330' r='3.7'/><circle cx='150' cy='330' r='4.1'/><circle cx='190' cy='330' r='4.5'/><circle cx='230' cy='330' r='4.9'/><circle cx='270' cy='330' r='5.3'/><circle cx='310' cy='330' r='5.7'/><circle cx='350' cy='330' r='6.1'/></g></svg>")}
+.card-art.formation{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23b44acd' stroke-width='.8' fill='none' opacity='.6'><rect x='40' y='40' width='320' height='320' rx='2'/><line x1='40' y1='200' x2='360' y2='200'/><circle cx='200' cy='200' r='40'/></g><g fill='%23b44acd' opacity='.7'><circle cx='200' cy='90' r='6'/><circle cx='100' cy='150' r='6'/><circle cx='160' cy='150' r='6'/><circle cx='240' cy='150' r='6'/><circle cx='300' cy='150' r='6'/><circle cx='130' cy='240' r='6'/><circle cx='200' cy='250' r='6'/><circle cx='270' cy='240' r='6'/><circle cx='150' cy='320' r='6'/><circle cx='200' cy='335' r='6'/><circle cx='250' cy='320' r='6'/></g></svg>")}
+.card-art.compass{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23b44acd' fill='none' opacity='.6'><circle cx='200' cy='200' r='160' stroke-width='1'/><circle cx='200' cy='200' r='120' stroke-width='.7'/><circle cx='200' cy='200' r='80' stroke-width='.7'/></g><g stroke='%23b44acd' opacity='.7' stroke-width='1'><line x1='200' y1='40' x2='200' y2='360'/><line x1='40' y1='200' x2='360' y2='200'/><line x1='86' y1='86' x2='314' y2='314'/><line x1='314' y1='86' x2='86' y2='314'/></g><g fill='%23b44acd' opacity='.8'><polygon points='200,40 210,80 200,70 190,80'/><polygon points='200,360 210,320 200,330 190,320'/><polygon points='40,200 80,210 70,200 80,190'/><polygon points='360,200 320,210 330,200 320,190'/></g></svg>")}
+.card-art.orbit{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23b44acd' fill='none' opacity='.55'><circle cx='200' cy='200' r='30' stroke-width='.7'/><circle cx='200' cy='200' r='60' stroke-width='.7'/><circle cx='200' cy='200' r='95' stroke-width='.8'/><circle cx='200' cy='200' r='135' stroke-width='.8'/><circle cx='200' cy='200' r='180' stroke-width='.9'/><circle cx='200' cy='200' r='230' stroke-width='.7' stroke-dasharray='4 6'/></g><g fill='%23b44acd' opacity='.85'><circle cx='200' cy='65' r='4'/><circle cx='200' cy='105' r='3'/><circle cx='335' cy='200' r='4'/><circle cx='295' cy='200' r='3'/></g></svg>")}
+.card-art.mesh{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23b44acd' fill='none' opacity='.45' stroke-width='.7'><polygon points='200,40 380,150 320,330 80,330 20,150'/><polygon points='200,90 330,170 290,290 110,290 70,170'/><polygon points='200,140 280,190 260,260 140,260 120,190'/><line x1='200' y1='40' x2='200' y2='360'/><line x1='20' y1='150' x2='380' y2='150'/><line x1='80' y1='330' x2='320' y2='330'/><line x1='20' y1='150' x2='320' y2='330'/><line x1='380' y1='150' x2='80' y2='330'/></g></svg>")}
+.card-art.stars{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g fill='%23b44acd' opacity='.7'><polygon points='80,60 84,72 96,72 86,80 90,92 80,84 70,92 74,80 64,72 76,72'/><polygon points='320,120 322,128 330,128 324,132 326,140 320,135 314,140 316,132 310,128 318,128'/><polygon points='140,200 143,209 152,209 145,215 148,224 140,219 132,224 135,215 128,209 137,209'/><polygon points='280,260 283,269 292,269 285,275 288,284 280,279 272,284 275,275 268,269 277,269'/><polygon points='90,320 93,328 101,328 95,333 97,341 90,336 83,341 85,333 79,328 87,328'/><polygon points='340,330 342,336 348,336 343,340 345,346 340,343 335,346 337,340 332,336 338,336'/><polygon points='60,170 62,176 68,176 63,180 65,186 60,183 55,186 57,180 52,176 58,176'/><polygon points='220,90 222,96 228,96 223,100 225,106 220,103 215,106 217,100 212,96 218,96'/><polygon points='200,360 203,369 212,369 205,375 208,384 200,379 192,384 195,375 188,369 197,369'/></g></svg>")}
+.card-art.stripes{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23b44acd' stroke-width='1' opacity='.45'><line x1='-50' y1='50' x2='450' y2='550'/><line x1='-50' y1='100' x2='450' y2='600'/><line x1='-50' y1='150' x2='450' y2='650'/><line x1='-50' y1='200' x2='450' y2='700'/><line x1='-50' y1='250' x2='450' y2='750'/><line x1='-50' y1='-50' x2='450' y2='450'/><line x1='-50' y1='-100' x2='450' y2='400'/><line x1='-50' y1='-150' x2='450' y2='350'/></g></svg>")}
+.card-art.waves{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g stroke='%23b44acd' stroke-width='1' fill='none' opacity='.55'><path d='M0 80 Q 100 40, 200 80 T 400 80'/><path d='M0 140 Q 100 100, 200 140 T 400 140'/><path d='M0 200 Q 100 160, 200 200 T 400 200'/><path d='M0 260 Q 100 220, 200 260 T 400 260'/><path d='M0 320 Q 100 280, 200 320 T 400 320'/></g></svg>")}
 
 /* ===== Roster Cards ===== */
 .controls{display:flex;flex-direction:column;gap:18px;margin-bottom:32px;align-items:stretch}
@@ -427,7 +445,7 @@ html{scroll-behavior:smooth}
   font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.02em;
   position:relative;box-shadow:0 6px 16px -6px rgba(0,0,0,.4), 0 1px 0 rgba(255,255,255,.06) inset;
 }
-.monogram::after{content:"";position:absolute;inset:4px;border:1px solid rgba(201,163,95,.3);border-radius:calc(var(--r-md) - 3px);pointer-events:none}
+.monogram::after{content:"";position:absolute;inset:4px;border:1px solid rgba(180,74,205,.3);border-radius:calc(var(--r-md) - 3px);pointer-events:none}
 .card-photo{position:relative;z-index:2;width:calc(100% + 44px);margin:-24px -22px 14px;height:200px;background-size:cover;background-position:center 15%;border-radius:var(--r-lg) var(--r-lg) 0 0}
 .card-photo::after{content:"";position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(to bottom,transparent,var(--paper))}
 .card.has-photo .monogram{display:none}
@@ -435,7 +453,7 @@ html{scroll-behavior:smooth}
 .card.has-photo .card-art{display:none}
 .card-meta{flex:1;min-width:0;padding-top:2px}
 .flag-line{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
-.flag{font-size:14px;line-height:1}
+.flag-img{width:22px;height:15px;border-radius:3px;object-fit:cover;flex-shrink:0}
 .coach-name{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .coach-role{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dim)}
 
@@ -498,7 +516,7 @@ html{scroll-behavior:smooth}
 @media (min-width:768px){.sounds{padding:56px 56px 44px}}
 .sounds::after{
   content:"";position:absolute;top:-30px;right:-20px;width:140px;height:140px;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='%234d6b3e' opacity='.08'><path d='M50 18 L50 65 A12 12 0 1 1 38 53 A12 12 0 0 1 50 53 L50 28 L72 22 L72 56 A12 12 0 1 1 60 44 A12 12 0 0 1 72 44 Z'/></g></svg>") no-repeat center/contain;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='%237c3aed' opacity='.08'><path d='M50 18 L50 65 A12 12 0 1 1 38 53 A12 12 0 0 1 50 53 L50 28 L72 22 L72 56 A12 12 0 1 1 60 44 A12 12 0 0 1 72 44 Z'/></g></svg>") no-repeat center/contain;
   pointer-events:none;
 }
 .sounds-label{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--pitch);margin-bottom:14px;font-weight:600;position:relative;z-index:1}
@@ -512,7 +530,7 @@ html{scroll-behavior:smooth}
   background:rgba(255,255,255,.45);border:1px solid rgba(0,0,0,.06);border-radius:var(--r-md);
   padding:14px 18px;cursor:pointer;transition:all .22s ease;text-decoration:none;color:inherit;
 }
-.song:hover{background:rgba(255,255,255,.65);transform:translateX(2px);border-color:rgba(77,107,62,.25)}
+.song:hover{background:rgba(255,255,255,.65);transform:translateX(2px);border-color:rgba(124,58,237,.25)}
 .song-meta{flex:1;min-width:0}
 .song-title{font-family:var(--serif);font-weight:500;font-size:16px;color:var(--ink);letter-spacing:-.01em;line-height:1.25;margin-bottom:3px;display:block;overflow:hidden;text-overflow:ellipsis}
 .song-artist{font-family:var(--sans);font-size:12px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
@@ -534,6 +552,52 @@ html{scroll-behavior:smooth}
 .song-footer .play-icon{display:inline-block;width:6px;height:6px;background:var(--pitch);border-radius:50%;margin-right:8px;vertical-align:middle;animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
 
+/* ===== Leaderboard (Gainers) ===== */
+.lb-timeframes{display:flex;gap:6px;margin:0 auto 28px;padding:6px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:999px;width:fit-content}
+.lb-tf{
+  background:transparent;border:none;color:var(--text-dim);cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;
+  padding:9px 18px;border-radius:999px;transition:all .3s cubic-bezier(.2,.7,.2,1);
+}
+.lb-tf:hover{color:var(--text)}
+.lb-tf.active{background:var(--gold);color:var(--ink);font-weight:600}
+
+.lb-list{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+
+.lb-row{
+  display:flex;align-items:center;gap:14px;
+  background:var(--paper);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23p)' opacity='.04'/></svg>");
+  color:var(--ink);border-radius:var(--r-md);padding:12px 18px;
+  border:1px solid var(--paper-edge);
+  transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease;
+}
+.lb-row:hover{transform:translateX(4px);box-shadow:0 4px 16px -6px rgba(0,0,0,.3)}
+
+.lb-rank{
+  font-family:var(--serif);font-weight:600;font-size:20px;color:var(--gold);
+  min-width:28px;text-align:center;letter-spacing:-.02em;
+}
+.lb-photo{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  background-size:cover;background-position:center 15%;
+  background-color:var(--ink);
+  box-shadow:0 2px 8px -2px rgba(0,0,0,.3);
+}
+.lb-flag{flex-shrink:0}.lb-flag .flag-img{width:18px;height:13px;border-radius:2px;object-fit:cover}
+.lb-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lb-name{font-family:var(--serif);font-weight:500;font-size:15px;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-country{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.lb-change{
+  font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:-.01em;
+  flex-shrink:0;min-width:70px;text-align:right;
+}
+.lb-change.up{color:#3e8a4e}
+.lb-change.down{color:var(--danger)}
+.lb-change.flat{color:var(--ink-soft)}
+
+.lb-empty{text-align:center;padding:60px 20px;color:var(--text-dim);font-family:var(--serif);font-style:italic;font-size:16px}
+
 /* ===== Reveal animations ===== */
 .reveal{opacity:0;transform:translateY(14px);animation:reveal .9s cubic-bezier(.2,.7,.2,1) forwards}
 .reveal.d1{animation-delay:.05s}
@@ -553,15 +617,15 @@ html{scroll-behavior:smooth}
   <svg class="pitch-bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
     <defs>
       <pattern id="dotgrid" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
-        <circle cx="25" cy="25" r="0.6" fill="#c9a35f" opacity=".55"/>
+        <circle cx="25" cy="25" r="0.6" fill="#b44acd" opacity=".55"/>
       </pattern>
     </defs>
     <rect width="1600" height="1000" fill="url(#dotgrid)"/>
-    <g stroke="#c9a35f" stroke-width="1.4" fill="none" opacity=".9">
+    <g stroke="#b44acd" stroke-width="1.4" fill="none" opacity=".9">
       <rect x="120" y="80" width="1360" height="840" rx="3"/>
       <line x1="800" y1="80" x2="800" y2="920"/>
       <circle cx="800" cy="500" r="120"/>
-      <circle cx="800" cy="500" r="3" fill="#c9a35f"/>
+      <circle cx="800" cy="500" r="3" fill="#b44acd"/>
       <rect x="120" y="280" width="240" height="440"/>
       <rect x="120" y="380" width="90" height="240"/>
       <rect x="1240" y="280" width="240" height="440"/>
@@ -572,10 +636,10 @@ html{scroll-behavior:smooth}
       <path d="M1480 80 A18 18 0 0 0 1462 98"/>
       <path d="M120 920 A18 18 0 0 0 138 902"/>
       <path d="M1480 920 A18 18 0 0 0 1462 902"/>
-      <circle cx="245" cy="500" r="3" fill="#c9a35f"/>
-      <circle cx="1355" cy="500" r="3" fill="#c9a35f"/>
+      <circle cx="245" cy="500" r="3" fill="#b44acd"/>
+      <circle cx="1355" cy="500" r="3" fill="#b44acd"/>
     </g>
-    <g stroke="#c9a35f" stroke-width="1" fill="none" opacity=".35">
+    <g stroke="#b44acd" stroke-width="1" fill="none" opacity=".35">
       <circle cx="500" cy="500" r="14"/>
       <circle cx="640" cy="350" r="14"/>
       <circle cx="640" cy="650" r="14"/>
@@ -586,14 +650,14 @@ html{scroll-behavior:smooth}
       <line x1="1180" y1="636" x2="1208" y2="664"/>
       <line x1="1208" y1="636" x2="1180" y2="664"/>
     </g>
-    <g stroke="#c9a35f" stroke-width="1.4" fill="none" opacity=".4">
+    <g stroke="#b44acd" stroke-width="1.4" fill="none" opacity=".4">
       <path d="M520 500 Q 740 380 1080 500" stroke-dasharray="8 6"/>
-      <path d="M1068 492 L1088 500 L1068 508 Z" fill="#c9a35f"/>
+      <path d="M1068 492 L1088 500 L1068 508 Z" fill="#b44acd"/>
     </g>
   </svg>
 
   <svg class="pitch-perspective" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g stroke="#c9a35f" stroke-width="1.2" fill="none" opacity=".7">
+    <g stroke="#b44acd" stroke-width="1.2" fill="none" opacity=".7">
       <path d="M120 580 L1480 580 L1180 80 L420 80 Z"/>
       <line x1="800" y1="580" x2="800" y2="80"/>
       <ellipse cx="800" cy="330" rx="180" ry="50"/>
@@ -603,16 +667,16 @@ html{scroll-behavior:smooth}
   </svg>
 
   <svg class="arrow-drift" viewBox="0 0 600 100" aria-hidden="true">
-    <path d="M10 50 Q 200 10, 400 50 T 580 50" stroke="#c9a35f" stroke-width="1.2" fill="none" stroke-dasharray="6 6"/>
-    <path d="M570 42 L590 50 L570 58 Z" fill="#c9a35f"/>
+    <path d="M10 50 Q 200 10, 400 50 T 580 50" stroke="#b44acd" stroke-width="1.2" fill="none" stroke-dasharray="6 6"/>
+    <path d="M570 42 L590 50 L570 58 Z" fill="#b44acd"/>
   </svg>
   <svg class="arrow-drift two" viewBox="0 0 600 100" aria-hidden="true">
-    <path d="M10 50 Q 200 90, 400 50 T 580 50" stroke="#c9a35f" stroke-width="1.2" fill="none" stroke-dasharray="6 6"/>
-    <path d="M570 42 L590 50 L570 58 Z" fill="#c9a35f"/>
+    <path d="M10 50 Q 200 90, 400 50 T 580 50" stroke="#b44acd" stroke-width="1.2" fill="none" stroke-dasharray="6 6"/>
+    <path d="M570 42 L590 50 L570 58 Z" fill="#b44acd"/>
   </svg>
   <svg class="arrow-drift three" viewBox="0 0 600 100" aria-hidden="true">
-    <path d="M10 50 Q 300 25, 580 50" stroke="#c9a35f" stroke-width="1.2" fill="none" stroke-dasharray="4 8"/>
-    <path d="M570 42 L590 50 L570 58 Z" fill="#c9a35f"/>
+    <path d="M10 50 Q 300 25, 580 50" stroke="#b44acd" stroke-width="1.2" fill="none" stroke-dasharray="4 8"/>
+    <path d="M570 42 L590 50 L570 58 Z" fill="#b44acd"/>
   </svg>
 
   <div class="grain"></div>
@@ -625,6 +689,7 @@ html{scroll-behavior:smooth}
       <a href="#hub">Hub</a>
       <a href="#viewSwitch" data-shortcut="roster">Managers</a>
       <a href="#viewSwitch" data-shortcut="schedule">Schedule</a>
+      <a href="#gainers">Gainers</a>
       <a href="#sounds">Sounds</a>
     </nav>
   </header>
@@ -635,11 +700,11 @@ html{scroll-behavior:smooth}
       <span class="sep"></span>
       <span>Solana</span>
       <span class="sep"></span>
-      <span>Football Managers</span>
+      <span>World Cup Managers</span>
     </div>
     <h1 class="title reveal d2"><em>Managers</em></h1>
     <p class="tagline reveal d3">Every manager. Every nation. One ecosystem.</p>
-    <p class="lede reveal d4">A live ledger tracking every international football manager on Solana. Market data from liquidity pools, fixture lists, and a hub token that ties every coach coin together. Currently featuring all 48 managers at the 2026 World Cup.</p>
+    <p class="lede reveal d4">A live ledger tracking every World Cup manager on Solana. Market data from liquidity pools, fixture lists, and a hub token that ties every coach coin together. Currently featuring all 48 managers at the 2026 World Cup.</p>
 
     <div class="countdown-wrap reveal d5">
       <div class="countdown-label">Tournament Kick-Off</div>
@@ -705,6 +770,14 @@ html{scroll-behavior:smooth}
       <div class="hub-burn-foot">Live SPL balance at the canonical Solana incinerator address.</div>
     </div>
 
+    <div class="burn-feed" id="burnFeed" style="display:none">
+      <div class="burn-feed-head">
+        <span class="burn-feed-lbl">Buy &amp; Burn History</span>
+        <span class="burn-feed-status" id="burnFeedStatus"></span>
+      </div>
+      <div class="burn-feed-list" id="burnFeedList"></div>
+    </div>
+
     <div class="hub-venues" id="hubVenues" style="display:none">
       <div class="hub-venues-lbl">Trade $MANAGERS · Same mint, pick your venue</div>
       <div class="venue-row" id="venueRow"></div>
@@ -721,6 +794,22 @@ html{scroll-behavior:smooth}
       <span class="vb-count">72</span>
     </button>
   </div>
+
+  <section id="gainers" style="margin:0 auto 40px">
+    <header class="section-head">
+      <div>
+        <h2 class="section-title">Top <em>gainers</em></h2>
+        <div class="section-sub">Ranked by price change %</div>
+      </div>
+    </header>
+    <div class="lb-timeframes">
+      <button class="lb-tf" data-tf="m5">5M</button>
+      <button class="lb-tf active" data-tf="h1">1H</button>
+      <button class="lb-tf" data-tf="h6">6H</button>
+      <button class="lb-tf" data-tf="h24">24H</button>
+    </div>
+    <div class="lb-list" id="lbList"></div>
+  </section>
 
   <section id="roster" class="view-pane active">
     <div class="controls">
@@ -778,7 +867,7 @@ html{scroll-behavior:smooth}
   <footer class="foot">
     <div class="foot-grid">
       <div>
-        <div class="foot-tagline">A scouting hub for international football managers on Solana, and a single mint that feeds the whole ecosystem.</div>
+        <div class="foot-tagline">A scouting hub for World Cup managers on Solana, and a single mint that feeds the whole ecosystem.</div>
       </div>
       <div class="foot-links">
         <a class="foot-link" href="#" id="linkTwitter">X (Twitter) <span class="arrow">→</span></a>
@@ -804,54 +893,54 @@ html{scroll-behavior:smooth}
    COACHES DATA
    ============================================================ */
 const COACHES = [
-  {n:"Vladimir Petković",    c:"Algeria",                code:"DZ", flag:"🇩🇿", conf:"CAF",      ca:"", url:""},
-  {n:"Lionel Scaloni",       c:"Argentina",              code:"AR", flag:"🇦🇷", conf:"CONMEBOL", ca:"", url:""},
-  {n:"Tony Popovic",         c:"Australia",              code:"AU", flag:"🇦🇺", conf:"AFC",      ca:"", url:""},
-  {n:"Ralf Rangnick",        c:"Austria",                code:"AT", flag:"🇦🇹", conf:"UEFA",     ca:"", url:""},
-  {n:"Rudi Garcia",          c:"Belgium",                code:"BE", flag:"🇧🇪", conf:"UEFA",     ca:"", url:""},
-  {n:"Sergej Barbarez",      c:"Bosnia and Herzegovina", code:"BA", flag:"🇧🇦", conf:"UEFA",     ca:"", url:""},
-  {n:"Carlo Ancelotti",      c:"Brazil",                 code:"BR", flag:"🇧🇷", conf:"CONMEBOL", ca:"", url:""},
-  {n:"Jesse Marsch",         c:"Canada",                 code:"CA", flag:"🇨🇦", conf:"CONCACAF", ca:"", url:""},
-  {n:"Bubista",              c:"Cape Verde",             code:"CV", flag:"🇨🇻", conf:"CAF",      ca:"", url:""},
-  {n:"Néstor Lorenzo",       c:"Colombia",               code:"CO", flag:"🇨🇴", conf:"CONMEBOL", ca:"", url:""},
-  {n:"Zlatko Dalić",         c:"Croatia",                code:"HR", flag:"🇭🇷", conf:"UEFA",     ca:"", url:""},
+  {n:"Vladimir Petković",    c:"Algeria",                code:"DZ", flag:"🇩🇿", conf:"CAF",      ca:"EkdDCg9PwUPzgZcMYyd6mfedNnpbVMLzqPneWYjHpump", url:""},
+  {n:"Lionel Scaloni",       c:"Argentina",              code:"AR", flag:"🇦🇷", conf:"CONMEBOL", ca:"EBWQPzQ1AgdFCuhwUb4dCCyejebuEjxapVLPq5yFpump", url:""},
+  {n:"Tony Popovic",         c:"Australia",              code:"AU", flag:"🇦🇺", conf:"AFC",      ca:"EJGTvBmf5R2g2eSR5cetH9xccEfaR11Te627b9Jkpump", url:""},
+  {n:"Ralf Rangnick",        c:"Austria",                code:"AT", flag:"🇦🇹", conf:"UEFA",     ca:"EeQt3cqiDsQy8a7KFyiwTYeWVCvjmVgLKmiW8sX5pump", url:""},
+  {n:"Rudi Garcia",          c:"Belgium",                code:"BE", flag:"🇧🇪", conf:"UEFA",     ca:"Eg8ZFMkMXLYmpnBg8ECSsQobS1R1duPDGLqZobYtpump", url:""},
+  {n:"Sergej Barbarez",      c:"Bosnia and Herzegovina", code:"BA", flag:"🇧🇦", conf:"UEFA",     ca:"EHshGMTTeVYDEV7iCLgjB4VBSsZcuQ6mxPuxJi2Ppump", url:""},
+  {n:"Carlo Ancelotti",      c:"Brazil",                 code:"BR", flag:"🇧🇷", conf:"CONMEBOL", ca:"DT7pDqPaPS8JYq7ZqRaroM3L72VFWK1QQyVU29ANpump", url:""},
+  {n:"Jesse Marsch",         c:"Canada",                 code:"CA", flag:"🇨🇦", conf:"CONCACAF", ca:"E7oXhfPRJr6iXbpHVbqw6thvtAqJjPKQB3LASYRrpump", url:""},
+  {n:"Bubista",              c:"Cape Verde",             code:"CV", flag:"🇨🇻", conf:"CAF",      ca:"DSY8Ekxy1BicYEAZLyo4gnzXjj5dXpCUuhNnHKTGpump", url:""},
+  {n:"Néstor Lorenzo",       c:"Colombia",               code:"CO", flag:"🇨🇴", conf:"CONMEBOL", ca:"EDrFLmZs7An9HFhfWBzQ7WBp29rSismLrMoMpTmupump", url:""},
+  {n:"Zlatko Dalić",         c:"Croatia",                code:"HR", flag:"🇭🇷", conf:"UEFA",     ca:"ELMdDowGhcGTyhWQTGyYAzqj2Eirr3wKJGLdjZNTpump", url:""},
   {n:"Dick Advocaat",        c:"Curaçao",                code:"CW", flag:"🇨🇼", conf:"CONCACAF", ca:"", url:""},
-  {n:"Miroslav Koubek",      c:"Czech Republic",         code:"CZ", flag:"🇨🇿", conf:"UEFA",     ca:"", url:""},
-  {n:"Sébastien Desabre",    c:"DR Congo",               code:"CD", flag:"🇨🇩", conf:"CAF",      ca:"", url:""},
-  {n:"Sebastián Beccacece",  c:"Ecuador",                code:"EC", flag:"🇪🇨", conf:"CONMEBOL", ca:"", url:""},
-  {n:"Hossam Hassan",        c:"Egypt",                  code:"EG", flag:"🇪🇬", conf:"CAF",      ca:"", url:""},
-  {n:"Thomas Tuchel",        c:"England",                code:"GB-ENG", flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", conf:"UEFA", ca:"", url:""},
-  {n:"Didier Deschamps",     c:"France",                 code:"FR", flag:"🇫🇷", conf:"UEFA",     ca:"", url:""},
-  {n:"Julian Nagelsmann",    c:"Germany",                code:"DE", flag:"🇩🇪", conf:"UEFA",     ca:"", url:""},
-  {n:"Otto Addo",             c:"Ghana",                  code:"GH", flag:"🇬🇭", conf:"CAF",      ca:"", url:""},
-  {n:"Sébastien Migné",      c:"Haiti",                  code:"HT", flag:"🇭🇹", conf:"CONCACAF", ca:"", url:""},
-  {n:"Amir Ghalenoei",       c:"Iran",                   code:"IR", flag:"🇮🇷", conf:"AFC",      ca:"", url:""},
-  {n:"Graham Arnold",        c:"Iraq",                   code:"IQ", flag:"🇮🇶", conf:"AFC",      ca:"", url:""},
-  {n:"Emerse Faé",           c:"Ivory Coast",            code:"CI", flag:"🇨🇮", conf:"CAF",      ca:"", url:""},
-  {n:"Hajime Moriyasu",      c:"Japan",                  code:"JP", flag:"🇯🇵", conf:"AFC",      ca:"", url:""},
-  {n:"Jamal Sellami",        c:"Jordan",                 code:"JO", flag:"🇯🇴", conf:"AFC",      ca:"", url:""},
-  {n:"Hong Myung-bo",        c:"Korea Republic",         code:"KR", flag:"🇰🇷", conf:"AFC",      ca:"", url:""},
-  {n:"Javier Aguirre",       c:"Mexico",                 code:"MX", flag:"🇲🇽", conf:"CONCACAF", ca:"", url:""},
-  {n:"Walid Regragui",       c:"Morocco",                code:"MA", flag:"🇲🇦", conf:"CAF",      ca:"", url:""},
-  {n:"Ronald Koeman",        c:"Netherlands",            code:"NL", flag:"🇳🇱", conf:"UEFA",     ca:"", url:""},
-  {n:"Darren Bazeley",       c:"New Zealand",            code:"NZ", flag:"🇳🇿", conf:"OFC",      ca:"", url:""},
-  {n:"Ståle Solbakken",      c:"Norway",                 code:"NO", flag:"🇳🇴", conf:"UEFA",     ca:"", url:""},
-  {n:"Thomas Christiansen",  c:"Panama",                 code:"PA", flag:"🇵🇦", conf:"CONCACAF", ca:"", url:""},
-  {n:"Gustavo Alfaro",       c:"Paraguay",               code:"PY", flag:"🇵🇾", conf:"CONMEBOL", ca:"", url:""},
-  {n:"Roberto Martínez",     c:"Portugal",               code:"PT", flag:"🇵🇹", conf:"UEFA",     ca:"", url:""},
-  {n:"Julen Lopetegui",      c:"Qatar",                  code:"QA", flag:"🇶🇦", conf:"AFC",      ca:"", url:""},
+  {n:"Miroslav Koubek",      c:"Czech Republic",         code:"CZ", flag:"🇨🇿", conf:"UEFA",     ca:"EDBtQk6xMNAKhzAHzAcg8STUWrBMC9Q1mkBZJ1oQpump", url:""},
+  {n:"Sébastien Desabre",    c:"DR Congo",               code:"CD", flag:"🇨🇩", conf:"CAF",      ca:"EGnNdgXodLHPVBLxjHsYTSj1scX4CNZY32adP93opump", url:""},
+  {n:"Sebastián Beccacece",  c:"Ecuador",                code:"EC", flag:"🇪🇨", conf:"CONMEBOL", ca:"EgfVAwj1hFFbsRZL9TattKkVtZtN19ALkYpcJseApump", url:""},
+  {n:"Hossam Hassan",        c:"Egypt",                  code:"EG", flag:"🇪🇬", conf:"CAF",      ca:"e2fNt3UFwPQwU2PhcEQwqbtQUciWcqaumvQioJopump", url:""},
+  {n:"Thomas Tuchel",        c:"England",                code:"GB-ENG", flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", conf:"UEFA", ca:"Em2Bo538dDGpZDvbcMv3DznvnXnwRtGUaXvWRrSypump", url:""},
+  {n:"Didier Deschamps",     c:"France",                 code:"FR", flag:"🇫🇷", conf:"UEFA",     ca:"9JdsB3ZY79Qr9R31BLrLu5jCiJiNGRYkKmn4sxqqpump", url:""},
+  {n:"Julian Nagelsmann",    c:"Germany",                code:"DE", flag:"🇩🇪", conf:"UEFA",     ca:"EAj3hTMU29UCC5BFxjQdkp6meKPPNS9SypFaj5pHpump", url:""},
+  {n:"Otto Addo",             c:"Ghana",                  code:"GH", flag:"🇬🇭", conf:"CAF",      ca:"EE14GcjCH4bv6ovcsHygUcjD5kADHuXkcNP7HtXopump", url:""},
+  {n:"Sébastien Migné",      c:"Haiti",                  code:"HT", flag:"🇭🇹", conf:"CONCACAF", ca:"Eh377v8zMBcvwrSRjU4kUDEDUmzcuQygD9ifQiipump", url:""},
+  {n:"Amir Ghalenoei",       c:"Iran",                   code:"IR", flag:"🇮🇷", conf:"AFC",      ca:"DRxk5KxdrYKARgMzZN7EqxwXnYy5VW3idNviUCFPpump", url:""},
+  {n:"Graham Arnold",        c:"Iraq",                   code:"IQ", flag:"🇮🇶", conf:"AFC",      ca:"DXkF6sNFpoUCPTnemZv8DFMr8ympjxqWuMEz7uKXpump", url:""},
+  {n:"Emerse Faé",           c:"Ivory Coast",            code:"CI", flag:"🇨🇮", conf:"CAF",      ca:"DwQBhJwS73QFkRD5mRZPEzPbC6FtszACs1AReML1pump", url:""},
+  {n:"Hajime Moriyasu",      c:"Japan",                  code:"JP", flag:"🇯🇵", conf:"AFC",      ca:"dZ9Dh8FYabeH8BRbRugKgxVDGv9BFtAWtGoHAn7pump", url:""},
+  {n:"Jamal Sellami",        c:"Jordan",                 code:"JO", flag:"🇯🇴", conf:"AFC",      ca:"E6MKhpqamNUeM2sEhuWWmdz6VmCADCHbuerjPMFFpump", url:""},
+  {n:"Hong Myung-bo",        c:"Korea Republic",         code:"KR", flag:"🇰🇷", conf:"AFC",      ca:"DzcznRK92C4tB9NEtZLpsFERCRuJmjDHpsgajVBKpump", url:""},
+  {n:"Javier Aguirre",       c:"Mexico",                 code:"MX", flag:"🇲🇽", conf:"CONCACAF", ca:"E6XNLPzdv9yTiXZaZtuzetEyVkE7n7SWijhzzrKapump", url:""},
+  {n:"Walid Regragui",       c:"Morocco",                code:"MA", flag:"🇲🇦", conf:"CAF",      ca:"EKYQxMB7dBzC5Srbp6QN3LvACjBCHWzVeReiwsDwpump", url:""},
+  {n:"Ronald Koeman",        c:"Netherlands",            code:"NL", flag:"🇳🇱", conf:"UEFA",     ca:"Efjx6ggDLdaQMsgozvSTySGS8YcvdPb1oRxP2mdrpump", url:""},
+  {n:"Darren Bazeley",       c:"New Zealand",            code:"NZ", flag:"🇳🇿", conf:"OFC",      ca:"Du4gYU46w3H7Q88age6zxGziG3N4ULpwp2KbjMqspump", url:""},
+  {n:"Ståle Solbakken",      c:"Norway",                 code:"NO", flag:"🇳🇴", conf:"UEFA",     ca:"EhtAxSGrc4eyB4Nu5pPWhcaEeAD1YbgfowqJZhXjpump", url:""},
+  {n:"Thomas Christiansen",  c:"Panama",                 code:"PA", flag:"🇵🇦", conf:"CONCACAF", ca:"Ei5dC26jMJPonCJ23UdW1dvoVsB9mauzGHAKbQ4pump", url:""},
+  {n:"Gustavo Alfaro",       c:"Paraguay",               code:"PY", flag:"🇵🇾", conf:"CONMEBOL", ca:"DYcz5T5Gw5ScDbrAJkcJbfDgNRfEZARqntzasAQwpump", url:""},
+  {n:"Roberto Martínez",     c:"Portugal",               code:"PT", flag:"🇵🇹", conf:"UEFA",     ca:"Ef9KtRkEZN1vgDNpyvknajLZkdK353D9c93LurNXpump", url:""},
+  {n:"Julen Lopetegui",      c:"Qatar",                  code:"QA", flag:"🇶🇦", conf:"AFC",      ca:"E9JrKKdzoxcAPW7BmE7N7D7qN5B63LffxVZoKPQKpump", url:""},
   {n:"Giorgios Donis",       c:"Saudi Arabia",           code:"SA", flag:"🇸🇦", conf:"AFC",      ca:"", url:""},
-  {n:"Steve Clarke",         c:"Scotland",               code:"GB-SCT", flag:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", conf:"UEFA", ca:"", url:""},
-  {n:"Pape Thiaw",           c:"Senegal",                code:"SN", flag:"🇸🇳", conf:"CAF",      ca:"", url:""},
-  {n:"Hugo Broos",           c:"South Africa",           code:"ZA", flag:"🇿🇦", conf:"CAF",      ca:"", url:""},
-  {n:"Luis de la Fuente",    c:"Spain",                  code:"ES", flag:"🇪🇸", conf:"UEFA",     ca:"", url:""},
-  {n:"Graham Potter",        c:"Sweden",                 code:"SE", flag:"🇸🇪", conf:"UEFA",     ca:"", url:""},
-  {n:"Murat Yakin",          c:"Switzerland",            code:"CH", flag:"🇨🇭", conf:"UEFA",     ca:"", url:""},
-  {n:"Sami Trabelsi",        c:"Tunisia",                code:"TN", flag:"🇹🇳", conf:"CAF",      ca:"", url:""},
-  {n:"Vincenzo Montella",    c:"Turkey",                 code:"TR", flag:"🇹🇷", conf:"UEFA",     ca:"", url:""},
-  {n:"Marcelo Bielsa",       c:"Uruguay",                code:"UY", flag:"🇺🇾", conf:"CONMEBOL", ca:"", url:""},
-  {n:"Mauricio Pochettino",  c:"USA",                    code:"US", flag:"🇺🇸", conf:"CONCACAF", ca:"", url:""},
-  {n:"Fabio Cannavaro",      c:"Uzbekistan",             code:"UZ", flag:"🇺🇿", conf:"AFC",      ca:"", url:""}
+  {n:"Steve Clarke",         c:"Scotland",               code:"GB-SCT", flag:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", conf:"UEFA", ca:"EHuL5Sh7JA5DtNvAE3tuY4CpyMvcMEJHZ1zKPJt6pump", url:""},
+  {n:"Pape Thiaw",           c:"Senegal",                code:"SN", flag:"🇸🇳", conf:"CAF",      ca:"EEamQtGLeHLTLn4EaLvvZphDwhfvL6xTopkYDV2mpump", url:""},
+  {n:"Hugo Broos",           c:"South Africa",           code:"ZA", flag:"🇿🇦", conf:"CAF",      ca:"E5QpGo2c7vRynvdFHXPvkxrMCsLmVfLxbxYg8zdipump", url:""},
+  {n:"Luis de la Fuente",    c:"Spain",                  code:"ES", flag:"🇪🇸", conf:"UEFA",     ca:"EbY5e8ZuguP9NKEkFZ7jC8DbQ9uwh8Tz8supFMKcpump", url:""},
+  {n:"Graham Potter",        c:"Sweden",                 code:"SE", flag:"🇸🇪", conf:"UEFA",     ca:"Dxvy7nadLM2n6HTJTNUYRSaSYfniEdsAo831vM6Wpump", url:""},
+  {n:"Murat Yakin",          c:"Switzerland",            code:"CH", flag:"🇨🇭", conf:"UEFA",     ca:"EdHxgjEhSQdTGUWvejvXWYqPo7WZuAQD7ewptq9gpump", url:""},
+  {n:"Sami Trabelsi",        c:"Tunisia",                code:"TN", flag:"🇹🇳", conf:"CAF",      ca:"9H1cxVQ5t6xXUsnrmAY5Ge1vugyvJ2BPh2yZPFoMpump", url:""},
+  {n:"Vincenzo Montella",    c:"Turkey",                 code:"TR", flag:"🇹🇷", conf:"UEFA",     ca:"EK8puKFuGsLmpnxjXHqeBg88UsxEB76ohw5QxAcTpump", url:""},
+  {n:"Marcelo Bielsa",       c:"Uruguay",                code:"UY", flag:"🇺🇾", conf:"CONMEBOL", ca:"ECjQCKLGmeWADsmQzKrLEePdQNTEW2QtzogVfiqSpump", url:""},
+  {n:"Mauricio Pochettino",  c:"USA",                    code:"US", flag:"🇺🇸", conf:"CONCACAF", ca:"ED7JFAN6mxCkJueHTqMP2gK5ZtLso3RVg6VuqBhapump", url:""},
+  {n:"Fabio Cannavaro",      c:"Uzbekistan",             code:"UZ", flag:"🇺🇿", conf:"AFC",      ca:"DWsNtiCNJSUSzRLCLrCf2jD65e2J6hvtSKyDfAPrpump", url:""}
 ];
 
 const CONFEDERATIONS = ["UEFA","CONMEBOL","CONCACAF","CAF","AFC","OFC"];
@@ -911,7 +1000,7 @@ const COACH_IMAGES = {
    HUB TOKEN -fill these in when launched
    ============================================================ */
 const HUB = {
-  ca: "",          // $MANAGERS mint address -fill at launch
+  ca: "EMtW8vCJhnSvVvpquf5UavSfQUkVJpqiSrJUvBuPpump",
   url: "",         // optional override; defaults to https://pump.fun/coin/{ca}
   image: "./assets/manager-logo.png",
   twitter: "",     // optional X/Twitter URL
@@ -1108,6 +1197,7 @@ function truncCa(ca){
   return ca.slice(0,6) + "…" + ca.slice(-6);
 }
 function pumpUrl(ca){ return ca ? `https://pump.fun/coin/${ca}` : ""; }
+function flagImg(code){ return `<img class="flag-img" src="https://flagcdn.com/w80/${code.toLowerCase()}.png" alt="${code}" loading="lazy">`; }
 function getCoach(country){ return COACHES.find(c => c.c === country); }
 
 /* ============================================================
@@ -1145,7 +1235,13 @@ async function fetchAllTokenData(){
           price: parseFloat(main.priceUsd) || null,
           marketCap: main.marketCap || main.fdv || null,
           volume24h: volume || null,
-          pairAddress: main.pairAddress || null
+          pairAddress: main.pairAddress || null,
+          priceChange: main.priceChange ? {
+            m5:  main.priceChange.m5  ?? null,
+            h1:  main.priceChange.h1  ?? null,
+            h6:  main.priceChange.h6  ?? null,
+            h24: main.priceChange.h24 ?? null
+          } : null
         });
       }
     } catch(e){
@@ -1179,16 +1275,138 @@ async function fetchBurnAmount(mintCa){
       })
     });
     const data = await res.json();
-    if (!data.result || !data.result.value) return null;
-    const total = data.result.value.reduce((sum, acc) => {
+    if (!data.result || !data.result.value || data.result.value.length === 0) return null;
+    let total = 0;
+    let ata = null;
+    for (const acc of data.result.value){
       const amt = acc.account?.data?.parsed?.info?.tokenAmount?.uiAmount;
-      return sum + (amt || 0);
-    }, 0);
-    return total;
+      total += (amt || 0);
+      if (!ata) ata = acc.pubkey;
+    }
+    return { total, ata };
   } catch(e){
     console.warn("Burn fetch failed", e);
     return null;
   }
+}
+
+/* ============================================================
+   BURN FEED (Buy & Burn transaction history)
+   ============================================================ */
+let _burnAta = null;
+let _burnDecimals = 6;
+let _burnFeedCache = [];
+
+function relativeTime(ts){
+  const diff = Math.floor(Date.now() / 1000) - ts;
+  if (diff < 60) return "just now";
+  if (diff < 3600) return Math.floor(diff / 60) + "m ago";
+  if (diff < 86400) return Math.floor(diff / 3600) + "h ago";
+  return Math.floor(diff / 86400) + "d ago";
+}
+
+async function fetchBurnHistory(ataPubkey){
+  if (!ataPubkey) return [];
+  const RPC = "https://api.mainnet-beta.solana.com";
+  try {
+    // Step 1: get recent signatures for the burn ATA
+    const sigRes = await fetch(RPC, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        jsonrpc: "2.0", id: 1,
+        method: "getSignaturesForAddress",
+        params: [ataPubkey, { limit: 15 }]
+      })
+    });
+    const sigData = await sigRes.json();
+    const sigs = sigData.result;
+    if (!sigs || sigs.length === 0) return [];
+
+    // Step 2: batch getTransaction for all signatures
+    const batch = sigs.map((s, i) => ({
+      jsonrpc: "2.0", id: i,
+      method: "getTransaction",
+      params: [s.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]
+    }));
+    const txRes = await fetch(RPC, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(batch)
+    });
+    const txResults = await txRes.json();
+
+    // Step 3: extract SPL transfer amounts where destination = burn ATA
+    const entries = [];
+    for (const txResp of txResults){
+      if (!txResp.result) continue;
+      const tx = txResp.result;
+      const blockTime = tx.blockTime;
+      const sig = tx.transaction?.signatures?.[0];
+      const instructions = tx.transaction?.message?.instructions || [];
+      const innerAll = tx.meta?.innerInstructions || [];
+      const allIxs = [...instructions];
+      for (const inner of innerAll){
+        allIxs.push(...(inner.instructions || []));
+      }
+      for (const ix of allIxs){
+        const parsed = ix.parsed;
+        if (!parsed) continue;
+        if ((parsed.type === "transfer" || parsed.type === "transferChecked") && parsed.info){
+          const dest = parsed.info.destination;
+          if (dest === ataPubkey){
+            const rawAmt = parsed.info.amount || parsed.info.tokenAmount?.amount;
+            if (rawAmt){
+              const amt = Number(rawAmt) / Math.pow(10, _burnDecimals);
+              entries.push({ amount: amt, timestamp: blockTime, signature: sig });
+            }
+          }
+        }
+      }
+    }
+    // Sort newest first, deduplicate by signature
+    const seen = new Set();
+    const unique = [];
+    for (const e of entries){
+      if (!seen.has(e.signature)){
+        seen.add(e.signature);
+        unique.push(e);
+      }
+    }
+    unique.sort((a, b) => b.timestamp - a.timestamp);
+    return unique;
+  } catch(e){
+    console.warn("Burn history fetch failed", e);
+    return _burnFeedCache;
+  }
+}
+
+function renderBurnFeed(entries){
+  const feed = document.getElementById("burnFeed");
+  const list = document.getElementById("burnFeedList");
+  const status = document.getElementById("burnFeedStatus");
+  if (!HUB.ca){ feed.style.display = "none"; return; }
+  feed.style.display = "block";
+  if (entries.length === 0){
+    list.innerHTML = '<div class="burn-feed-empty">No burns recorded yet</div>';
+    status.textContent = "";
+    return;
+  }
+  status.textContent = entries.length + " txns";
+  list.innerHTML = entries.map(e => `
+    <div class="burn-feed-row">
+      <span class="burn-feed-icon">\u{1F525}</span>
+      <span class="burn-feed-amt">${fmtCount(e.amount)} $MANAGERS</span>
+      <span class="burn-feed-time">${relativeTime(e.timestamp)}</span>
+      <a class="burn-feed-tx" href="https://solscan.io/tx/${e.signature}" target="_blank" rel="noopener">TX \u2197</a>
+    </div>`).join("");
+}
+
+async function refreshBurnFeed(){
+  if (!_burnAta || !HUB.ca) return;
+  const entries = await fetchBurnHistory(_burnAta);
+  if (entries.length > 0) _burnFeedCache = entries;
+  renderBurnFeed(_burnFeedCache);
 }
 
 /* ============================================================
@@ -1234,7 +1452,7 @@ function cardHtml(coach, i){
     <div class="card-head">
       <div class="monogram">${initials(coach.n)}</div>
       <div class="card-meta">
-        <div class="flag-line"><span class="flag">${coach.flag}</span><span>${coach.c}</span></div>
+        <div class="flag-line">${flagImg(coach.code)}<span>${coach.c}</span></div>
         <h3 class="coach-name">${coach.n}</h3>
         <div class="coach-role">Manager</div>
       </div>
@@ -1303,9 +1521,10 @@ async function refreshPrices(){
 
   // Apply data to coach cards + store mcap for sorting
   for (const coach of COACHES){
-    if (!coach.ca) { coach._mc = null; continue; }
+    if (!coach.ca) { coach._mc = null; coach._priceChange = null; continue; }
     const d = dataMap.get(coach.ca) || null;
     coach._mc = d ? d.marketCap : null;
+    coach._priceChange = d ? d.priceChange : null;
     applyDataToCard(coach.ca, d);
   }
 
@@ -1314,6 +1533,7 @@ async function refreshPrices(){
 
   // Sort visible cards by market cap
   sortGrid();
+  renderGainers();
 
   const t = new Date();
   document.getElementById("updatedAt").textContent =
@@ -1325,6 +1545,11 @@ function sortGrid(){
   const grid = document.getElementById("grid");
   const cards = [...grid.querySelectorAll(".card")];
   if (cards.length === 0) return;
+
+  // FLIP step 1: capture current positions
+  const firstRects = new Map();
+  cards.forEach(card => firstRects.set(card, card.getBoundingClientRect()));
+
   // Build ranking: cards with mcap sorted desc, then cards with CA but no data, then no CA
   const withMc = [];
   const withCaNoMc = [];
@@ -1342,6 +1567,23 @@ function sortGrid(){
   withMc.forEach(x => x.card.style.order = order++);
   withCaNoMc.forEach(card => card.style.order = 1000 + order++);
   noCa.forEach(card => card.style.order = 2000 + order++);
+
+  // FLIP step 2: capture new positions and animate delta
+  cards.forEach(card => {
+    const first = firstRects.get(card);
+    const last = card.getBoundingClientRect();
+    const dx = first.left - last.left;
+    const dy = first.top - last.top;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+    card.style.transition = "none";
+    card.style.transform = `translate(${dx}px, ${dy}px)`;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        card.style.transition = "transform .45s cubic-bezier(.25,.8,.25,1)";
+        card.style.transform = "";
+      });
+    });
+  });
 }
 
 function applyDataToCard(ca, data){
@@ -1432,7 +1674,13 @@ async function refreshHub(dataMap){
   // Burn counter is a separate Solana RPC call, runs independently
   const burn = await fetchBurnAmount(HUB.ca);
   if (burn != null){
-    countUp(document.getElementById("hubBurnVal"), fmtCount(burn) + " $MANAGERS");
+    countUp(document.getElementById("hubBurnVal"), fmtCount(burn.total) + " $MANAGERS");
+    if (burn.ata && !_burnAta){
+      _burnAta = burn.ata;
+      // First load of burn feed
+      refreshBurnFeed();
+      setInterval(refreshBurnFeed, 30_000);
+    }
   }
 }
 
@@ -1441,7 +1689,7 @@ async function refreshHub(dataMap){
    ============================================================ */
 function renderFooterLinks(){
   // Twitter
-  const twitterUrl = HUB.twitter || "https://x.com/managers_sol";
+  const twitterUrl = HUB.twitter || "https://x.com/WC_Managers";
   const linkTw = document.getElementById("linkTwitter");
   linkTw.href = twitterUrl;
   linkTw.target = "_blank";
@@ -1499,7 +1747,7 @@ function teamHtml(country){
   return `
     <div class="team-row">
       <div class="team-info">
-        <span class="team-flag">${coach.flag}</span>
+        <span class="team-flag">${flagImg(coach.code)}</span>
         <div class="team-text">
           <span class="team-country">${coach.c}</span>
           <span class="team-coach">${coach.n}</span>
@@ -1611,7 +1859,66 @@ function renderSongs(){
 }
 
 /* ============================================================
-   VIEW SWITCHER (Managers / Schedule)
+   GAINERS LEADERBOARD
+   ============================================================ */
+let activeTf = "h1";
+
+function setupGainersTabs(){
+  const wrap = document.querySelector(".lb-timeframes");
+  if (!wrap) return;
+  wrap.querySelectorAll(".lb-tf").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeTf = btn.dataset.tf;
+      wrap.querySelectorAll(".lb-tf").forEach(b => b.classList.toggle("active", b === btn));
+      renderGainers();
+    });
+  });
+}
+
+function renderGainers(){
+  const list = document.getElementById("lbList");
+  if (!list) return;
+
+  const eligible = COACHES.filter(c => c.ca && c._priceChange);
+  if (eligible.length === 0){
+    list.innerHTML = `<div class="lb-empty">No price data yet. Waiting for tokens with active liquidity pools.</div>`;
+    return;
+  }
+
+  const sorted = eligible
+    .map(c => ({ coach: c, change: c._priceChange[activeTf] }))
+    .filter(x => x.change != null)
+    .sort((a, b) => b.change - a.change)
+    .slice(0, 5);
+
+  if (sorted.length === 0){
+    list.innerHTML = `<div class="lb-empty">No data for this timeframe yet.</div>`;
+    return;
+  }
+
+  list.innerHTML = sorted.map((item, i) => {
+    const c = item.coach;
+    const pct = item.change;
+    const sign = pct > 0 ? "+" : "";
+    const cls = pct > 0 ? "up" : pct < 0 ? "down" : "flat";
+    const img = COACH_IMAGES[c.code];
+    const photoStyle = img ? `background-image:url('${img}')` : "";
+    return `
+      <div class="lb-row">
+        <span class="lb-rank">${i + 1}</span>
+        <div class="lb-photo" style="${photoStyle}"></div>
+        <span class="lb-flag">${flagImg(c.code)}</span>
+        <div class="lb-info">
+          <span class="lb-name">${c.n}</span>
+          <span class="lb-country">${c.c}</span>
+        </div>
+        <span class="lb-change ${cls}">${sign}${pct.toFixed(1)}%</span>
+      </div>`;
+  }).join("");
+}
+
+/* ============================================================
+   VIEW SWITCHER (Managers / Schedule / Gainers)
    ============================================================ */
 function setupViewSwitch(){
   const btns = document.querySelectorAll(".view-btn");
@@ -1654,10 +1961,12 @@ buildDayTabs();
 renderSchedule();
 renderKnockout();
 renderSongs();
+setupGainersTabs();
 
 // Initial fetch + auto-refresh every 1s
 refreshPrices();
 setInterval(refreshPrices, 1_000);
+
 </script>
 </body>
 </html>
